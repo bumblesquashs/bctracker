@@ -73,14 +73,11 @@
                         % if position.source != 'ais':
                             <div class="section">
                                 % if trip:
-                                    <div class="row">
+                                    <div class="row space-between">
+                                        <h3>
+                                            % include('components/headsign', departure=position.departure)
+                                        </h3>
                                         % include('components/adherence', adherence=position.adherence, size='large')
-                                        % departure = position.departure
-                                        % if departure and departure.headsign:
-                                            <h3>{{ departure }}</h3>
-                                        % else:
-                                            <h3>{{ trip }}</h3>
-                                        % end
                                     </div>
                                 % else:
                                     <h3>Not In Service</h3>
@@ -319,36 +316,38 @@
                         % end
                     % end
                     % has_other_routes = any(d.other_routes for d in upcoming_departures)
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Time</th>
-                                <th>Stop</th>
-                                % if show_connections and has_other_routes:
-                                    <th class="non-mobile">Connections</th>
-                                % end
-                            </tr>
-                        </thead>
-                        <tbody>
-                            % for departure in upcoming_departures[:5]:
-                                % include('components/upcoming_departure_row')
-                            % end
-                            % if len(upcoming_departures) > 5:
-                                <tr id="show-all-upcoming-stops-button" class="table-button" onclick="showAllUpcomingStops()">
-                                    <td colspan="{{ '3' if has_other_routes else '2' }}">
-                                        <div class="row justify-center">
-                                            % include('components/svg', name='action/open')
-                                            Show Full Schedule
-                                        </div>
-                                    </td>
+                    <div class="table-border-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Time</th>
+                                    <th>Stop</th>
+                                    % if show_connections and has_other_routes:
+                                        <th class="non-mobile">Connections</th>
+                                    % end
                                 </tr>
-                                <tr class="display-none"></tr>
-                                % for departure in upcoming_departures[5:]:
-                                    % include('components/upcoming_departure_row', hidden=True)
+                            </thead>
+                            <tbody>
+                                % for departure in upcoming_departures[:5]:
+                                    % include('components/upcoming_departure_row')
                                 % end
-                            % end
-                        </tbody>
-                    </table>
+                                % if len(upcoming_departures) > 5:
+                                    <tr id="show-all-upcoming-stops-button" class="table-button" onclick="showAllUpcomingStops()">
+                                        <td colspan="{{ '3' if has_other_routes else '2' }}">
+                                            <div class="row justify-center">
+                                                % include('components/svg', name='action/open')
+                                                Show Full Schedule
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr class="display-none"></tr>
+                                    % for departure in upcoming_departures[5:]:
+                                        % include('components/upcoming_departure_row', hidden=True)
+                                    % end
+                                % end
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
             <script>

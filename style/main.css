@@ -98,6 +98,11 @@ h2 .stop .stop-number {
     font-size: 16pt;
 }
 
+h3 .headsign .smaller-font {
+    font-size: 12pt;
+    font-weight: normal;
+}
+
 h3 .stop .stop-number {
     font-size: 14pt;
 }
