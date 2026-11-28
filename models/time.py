@@ -1,6 +1,6 @@
 
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
 @dataclass(slots=True)
@@ -135,25 +135,43 @@ class Time:
     def __ge__(self, other):
         return self > other or self == other
     
-    def __add__(self, delta):
-        time = self.datetime + delta
-        hour = time.hour
-        while hour < 4:
-            hour += 24
-        second = time.second
+    def __add__(self, delta: timedelta):
+        hour = self.hour
+        minute = self.minute
+        second = self.second or 0
+        
+        second += delta.seconds
+        while second >= 60:
+            second -= 60
+            minute += 1
+        while minute >= 60:
+            minute -= 60
+            hour += 1
+        while hour >= 30:
+            hour -= 24
+        
         if self.second is None:
             second = None
-        return Time(hour, time.minute, second, self.timezone)
+        return Time(hour, minute, second, self.timezone)
     
-    def __sub__(self, delta):
-        time = self.datetime - delta
-        hour = time.hour
-        while hour < 4:
+    def __sub__(self, delta: timedelta):
+        hour = self.hour
+        minute = self.minute
+        second = self.second or 0
+        
+        second -= delta.seconds
+        while second < 0:
+            second += 60
+            minute -= 1
+        while minute < 0:
+            minute += 60
+            hour -= 1
+        while hour < 0:
             hour += 24
-        second = time.second
+        
         if self.second is None:
             second = None
-        return Time(hour, time.minute, second, self.timezone)
+        return Time(hour, minute, second, self.timezone)
     
     def get_minutes(self, round_seconds=False):
         '''Returns the total number of minutes in this time'''
