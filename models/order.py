@@ -103,7 +103,7 @@ class Order:
             vehicle_data['amenities'] = Amenity.parse(amenities)
             
             version = vehicle_data.pop('version', None)
-            prefix = vehicle_data.pop('version', None)
+            prefix = vehicle_data.pop('prefix', None)
             
             if 'id' in vehicle_data:
                 ids = [vehicle_data.pop('id')]
