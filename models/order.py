@@ -102,8 +102,17 @@ class Order:
             amenities = default_amenities | order_amenities | vehicle_amenities
             vehicle_data['amenities'] = Amenity.parse(amenities)
             
-            version = vehicle_data.pop('version', None)
             prefix = vehicle_data.pop('prefix', None)
+            id_prefix = vehicle_data.pop('id_prefix', None)
+            name_prefix = vehicle_data.pop('name_prefix', None)
+            
+            suffix = vehicle_data.pop('suffix', None)
+            id_suffix = vehicle_data.pop('id_suffix', None)
+            name_suffix = vehicle_data.pop('name_suffix', None)
+            
+            version = vehicle_data.pop('version', None)
+            
+            vehicle_name_length = vehicle_data.pop('vehicle_name_length', agency.config.vehicle_name_length)
             
             if 'id' in vehicle_data:
                 ids = [vehicle_data.pop('id')]
@@ -117,7 +126,6 @@ class Order:
                     name = str(vehicle_data.pop('name'))
                 except:
                     name = None
-                vehicle_name_length = agency.config.vehicle_name_length
                 if vehicle_name_length:
                     if type(id) is int:
                         if not name:
@@ -131,10 +139,21 @@ class Order:
                     id = str(id)
                     if not name:
                         name = id
-                if version:
-                    id = f'{id}-{version}'
                 if prefix:
                     id = f'{prefix}{id}'
                     name = f'{prefix}{name}'
+                if id_prefix:
+                    id = f'{id_prefix}{id}'
+                if name_prefix:
+                    name = f'{name_prefix}{name}'
+                if suffix:
+                    id = f'{id}{suffix}'
+                    name = f'{name}{suffix}'
+                if id_suffix:
+                    id = f'{id}{id_suffix}'
+                if name_suffix:
+                    name = f'{name}{name_suffix}'
+                if version:
+                    id = f'{id}-{version}'
                 vehicles.append(Vehicle(agency, id, name, order_id, model, **vehicle_data))
         return cls(order_id, agency, model, vehicles, show_all)
