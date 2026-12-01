@@ -390,6 +390,9 @@
         "year": 2018,
         "model": "new-flyer-xde60",
         "livery": "rapidbus",
+        "amenities": {
+            "wifi": true
+        },
         "vehicles": [
             { "low": 18001, "high": 18063 }
         ]
@@ -438,6 +441,9 @@
         "year": 2019,
         "model": "new-flyer-xde60",
         "livery": "rapidbus",
+        "amenities": {
+            "wifi": true
+        },
         "vehicles": [
             { "low": 19001, "high": 19047 }
         ]
@@ -496,6 +502,9 @@
         "year": 2021,
         "model": "new-flyer-xde60",
         "livery": "blue-top",
+        "amenities": {
+            "wifi": true
+        },
         "vehicles": [
             { "low": 21001, "high": 21025 }
         ]
@@ -522,6 +531,9 @@
     {
         "year": 2022,
         "model": "new-flyer-xde60",
+        "amenities": {
+            "wifi": true
+        },
         "vehicles": [
             { "low": 22001, "high": 22005, "livery": "blue-top" },
             { "low": 22006, "high": 22015, "livery": "rapidbus" }
@@ -531,6 +543,9 @@
         "year": 2023,
         "model": "new-flyer-xde60",
         "livery": "blue-top",
+        "amenities": {
+            "wifi": true
+        },
         "vehicles": [
             { "low": 23001, "high": 23015 }
         ]
@@ -563,6 +578,9 @@
         "year": 2024,
         "model": "new-flyer-xde60",
         "livery": "blue-top",
+        "amenities": {
+            "wifi": true
+        },
         "vehicles": [
             { "low": 24001, "high": 24016 }
         ]
