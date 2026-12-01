@@ -220,7 +220,7 @@
     {
         "year": 2006,
         "model": "new-flyer-d60lf",
-        "prefix": "A",
+        "id_prefix": "A",
         "livery": "st-albert-stripes",
         "amenities": {
             "air_conditioned": false,
@@ -233,7 +233,7 @@
     {
         "year": 2009,
         "model": "new-flyer-d60lfr",
-        "prefix": "A",
+        "id_prefix": "A",
         "livery": "st-albert-stripes",
         "amenities": {
             "air_conditioned": false,
@@ -246,7 +246,7 @@
     {
         "year": 2012,
         "model": "new-flyer-d60lfr",
-        "prefix": "A",
+        "id_prefix": "A",
         "livery": "st-albert-stripes",
         "amenities": {
             "air_conditioned": false,
@@ -259,7 +259,7 @@
     {
         "year": 2020,
         "model": "new-flyer-xd60",
-        "prefix": "A",
+        "id_prefix": "A",
         "livery": "st-albert-green",
         "amenities": {
             "air_conditioned": false,
@@ -272,7 +272,7 @@
     {
         "year": 2025,
         "model": "nova-bus-lfs-artic-4",
-        "prefix": "A",
+        "id_prefix": "A",
         "livery": "st-albert-green",
         "amenities": {
             "air_conditioned": false,
@@ -285,7 +285,7 @@
     {
         "year": 2005,
         "model": "new-flyer-d40lf",
-        "prefix": "A",
+        "id_prefix": "A",
         "livery": "st-albert-stripes",
         "amenities": {
             "air_conditioned": false,
@@ -298,7 +298,7 @@
     {
         "year": 2007,
         "model": "new-flyer-d40lfr",
-        "prefix": "A",
+        "id_prefix": "A",
         "livery": "st-albert-stripes",
         "amenities": {
             "air_conditioned": false,
@@ -311,7 +311,7 @@
     {
         "year": 2009,
         "model": "new-flyer-d40lfr",
-        "prefix": "A",
+        "id_prefix": "A",
         "livery": "st-albert-stripes",
         "amenities": {
             "air_conditioned": false,
@@ -326,7 +326,7 @@
     {
         "year": 2014,
         "model": "new-flyer-xd40",
-        "prefix": "A",
+        "id_prefix": "A",
         "livery": "st-albert-green",
         "amenities": {
             "air_conditioned": false,
@@ -339,7 +339,7 @@
     {
         "year": 2015,
         "model": "new-flyer-xd40",
-        "prefix": "A",
+        "id_prefix": "A",
         "livery": "st-albert-green",
         "amenities": {
             "air_conditioned": false,
@@ -352,7 +352,7 @@
     {
         "year": 2025,
         "model": "nova-bus-lfs-4",
-        "prefix": "A",
+        "id_prefix": "A",
         "livery": "st-albert-green",
         "amenities": {
             "air_conditioned": false,
@@ -365,7 +365,7 @@
     {
         "year": 2026,
         "model": "nova-bus-lfs-4",
-        "prefix": "A",
+        "id_prefix": "A",
         "livery": "st-albert-green",
         "amenities": {
             "air_conditioned": false,
@@ -378,7 +378,7 @@
     {
         "year": 2017,
         "model": "byd-k9s",
-        "prefix": "A",
+        "id_prefix": "A",
         "livery": "st-albert-green",
         "amenities": {
             "air_conditioned": false,
@@ -391,7 +391,7 @@
     {
         "year": 2018,
         "model": "byd-k9s",
-        "prefix": "A",
+        "id_prefix": "A",
         "livery": "st-albert-green",
         "amenities": {
             "air_conditioned": false,
@@ -403,7 +403,7 @@
     },
     {
         "model": "ford-arboc-e450-sof-27",
-        "prefix": "F",
+        "id_prefix": "F",
         "livery": "fort-saskatchewan",
         "amenities": {
             "air_conditioned": false,
@@ -416,7 +416,7 @@
     {
         "year": 2019,
         "model": "chevrolet-arboc-4500-sof-27",
-        "prefix": "P",
+        "id_prefix": "P",
         "livery": "spruce-grove",
         "amenities": {
             "air_conditioned": false,
@@ -429,7 +429,7 @@
     {
         "year": 2021,
         "model": "chevrolet-arboc-4500-sof-27",
-        "prefix": "P",
+        "id_prefix": "P",
         "livery": "spruce-grove",
         "amenities": {
             "air_conditioned": false,
@@ -442,7 +442,7 @@
     {
         "year": 2017,
         "model": "new-flyer-xd40",
-        "prefix": "P",
+        "id_prefix": "P",
         "livery": "spruce-grove",
         "amenities": {
             "air_conditioned": false,
@@ -455,7 +455,7 @@
     {
         "year": 2021,
         "model": "chevrolet-arboc-4500-sof-27",
-        "prefix": "P",
+        "id_prefix": "P",
         "livery": "spruce-grove",
         "amenities": {
             "air_conditioned": false,
@@ -468,7 +468,7 @@
     {
         "year": 2007,
         "model": "nova-bus-lfs-suburban-2",
-        "prefix": "S",
+        "id_prefix": "S",
         "livery": "strathcona",
         "amenities": {
             "air_conditioned": false,
@@ -481,7 +481,7 @@
     {
         "year": 2008,
         "model": "ova-bus-lfs-2",
-        "prefix": "S",
+        "id_prefix": "S",
         "livery": "strathcona",
         "amenities": {
             "air_conditioned": false,
@@ -494,7 +494,7 @@
     {
         "year": 2010,
         "model": "nova-bus-lfs-3",
-        "prefix": "S",
+        "id_prefix": "S",
         "livery": "strathcona",
         "amenities": {
             "air_conditioned": false,
@@ -507,7 +507,7 @@
     {
         "year": 2011,
         "model": "nova-bus-lfs-3",
-        "prefix": "S",
+        "id_prefix": "S",
         "livery": "strathcona",
         "amenities": {
             "air_conditioned": false,
@@ -520,7 +520,7 @@
     {
         "year": 2020,
         "model": "nova-bus-lfs-4",
-        "prefix": "S",
+        "id_prefix": "S",
         "livery": "strathcona",
         "amenities": {
             "air_conditioned": false,
@@ -533,7 +533,7 @@
     {
         "year": 2022,
         "model": "nova-bus-lfs-4",
-        "prefix": "S",
+        "id_prefix": "S",
         "livery": "strathcona",
         "amenities": {
             "air_conditioned": false,
@@ -546,7 +546,7 @@
     {
         "year": 2025,
         "model": "nova-bus-lfs-4",
-        "prefix": "S",
+        "id_prefix": "S",
         "livery": "strathcona",
         "amenities": {
             "air_conditioned": false,
@@ -559,7 +559,7 @@
     {
         "year": 2010,
         "model": "nova-bus-lfs-hev-3",
-        "prefix": "S",
+        "id_prefix": "S",
         "livery": "strathcona",
         "amenities": {
             "air_conditioned": false,
@@ -572,7 +572,7 @@
     {
         "year": 2022,
         "model": "new-flyer-xhe40",
-        "prefix": "S",
+        "id_prefix": "S",
         "livery": "strathcona",
         "amenities": {
             "air_conditioned": false,
@@ -585,7 +585,7 @@
     {
         "year": 2013,
         "model": "alexander-dennis-enviro500",
-        "prefix": "S",
+        "id_prefix": "S",
         "livery": "strathcona",
         "amenities": {
             "air_conditioned": false,
@@ -598,7 +598,7 @@
     {
         "year": 2016,
         "model": "alexander-dennis-enviro500",
-        "prefix": "S",
+        "id_prefix": "S",
         "livery": "strathcona",
         "amenities": {
             "air_conditioned": false,
@@ -612,7 +612,7 @@
     {
         "year": 2017,
         "model": "alexander-dennis-enviro500",
-        "prefix": "S",
+        "id_prefix": "S",
         "livery": "strathcona",
         "amenities": {
             "air_conditioned": false,
@@ -625,7 +625,7 @@
     {
         "year": 2018,
         "model": "alexander-dennis-enviro500",
-        "prefix": "S",
+        "id_prefix": "S",
         "livery": "strathcona",
         "amenities": {
             "air_conditioned": false,
@@ -633,6 +633,76 @@
         },
         "vehicles": [
             { "low": 8024, "high": 8025 }
+        ]
+    },
+    {
+        "year": 1977,
+        "model": "seimens-duwag-u2",
+        "livery": null,
+        "amenities": {
+            "air_conditioned": false,
+            "cctv": false
+        },
+        "vehicles": [
+            { "low": 1001, "high": 1014 }
+        ]
+    },
+    {
+        "year": 1979,
+        "model": "seimens-duwag-u2",
+        "livery": null,
+        "amenities": {
+            "air_conditioned": false,
+            "cctv": false
+        },
+        "vehicles": [
+            { "low": 1015, "high": 1017 }
+        ]
+    },
+    {
+        "model": "seimens-duwag-u2",
+        "livery": null,
+        "amenities": {
+            "air_conditioned": false,
+            "cctv": false
+        },
+        "vehicles": [
+            { "low": 1018, "high": 1025, "year": 1982 },
+            { "low": 1026, "high": 1037, "year": 1983 }
+        ]
+    },
+    {
+        "model": "seimens-sd160",
+        "livery": null,
+        "vehicles": [
+            { "low": 1038, "high": 1055, "year": 2008 },
+            { "low": 1056, "high": 1074, "year": 2009 }
+        ]
+    },
+    {
+        "year": 2012,
+        "model": "seimens-sd160",
+        "livery": null,
+        "vehicles": [
+            { "low": 1075, "high": 1094 }
+        ]
+    },
+    {
+        "year": 2018,
+        "model": "bombardier-flexity-freedom",
+        "livery": null,
+        "id_prefix": "V",
+        "vehicles": [
+            { "low": 2001, "high": 2026 }
+        ]
+    },
+    {
+        "year": 2025,
+        "model": "hyundai-rotem-lrv",
+        "livery": null,
+        "id_prefix": "V",
+        "vehicles": [
+            { "low": 2027, "high": 2072 }
         ]
     }
 ]

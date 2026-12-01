@@ -23,6 +23,49 @@
         "length_units": "feet",
         "fuel": "Diesel/Electric Hybrid"
     },
+    "alstom-mk-v": {
+        "manufacturer": "Alstom",
+        "name": "MK V",
+        "type": "metro_train"
+    },
+    "bombardier-art-mk-ii": {
+        "manufacturer": "Bombardier",
+        "name": "ART MK II",
+        "type": "metro_train"
+    },
+    "bombardier-bilevel-cab": {
+        "manufacturer": "Bombardier",
+        "name": "BiLevel Cab",
+        "type": "heavy_rail_train",
+        "length": 85,
+        "length_units": "feet"
+    },
+    "bombardier-bilevel-coach": {
+        "manufacturer": "Bombardier",
+        "name": "BiLevel Coach",
+        "type": "heavy_rail_train",
+        "length": 85,
+        "length_units": "feet"
+    },
+    "bombardier-flexity-freedom": {
+        "manufacturer": "Bombardier",
+        "name": "Flexity Freedom",
+        "type": "light_rail_train",
+        "length": 30.2,
+        "length_units": "metres"
+    },
+    "bombardier-icts-mk-i": {
+        "manufacturer": "Bombardier",
+        "name": "ICTS MK I",
+        "type": "metro_train",
+        "length": 41,
+        "length_units": "feet"
+    },
+    "bombardier-innovia-metro-300-mk-iii": {
+        "manufacturer": "Bombardier",
+        "name": "INNOVIA Metro 300 MK III",
+        "type": "metro_train"
+    },
     "byd-k7m": {
         "manufacturer": "BYD",
         "name": "K7M",
@@ -145,8 +188,8 @@
         }
     },
     "damen-fast-ferry-4212": {
-        "name": "Fast Ferry 4212",
         "manufacturer": "Damen",
+        "name": "Fast Ferry 4212",
         "type": "passenger_ferry",
         "length": 42.2,
         "length_units": "metres",
@@ -156,8 +199,8 @@
         }
     },
     "damen-seabus": {
-        "name": "Seabus",
         "manufacturer": "Damen",
+        "name": "Seabus",
         "type": "passenger_ferry",
         "length": 34,
         "length_units": "metres",
@@ -282,6 +325,16 @@
         "length": 35,
         "length_units": "feet",
         "fuel": "Diesel"
+    },
+    "hyundai-rotem-emu": {
+        "manufacturer": "Hyundai Rotem",
+        "name": "EMU",
+        "type": "metro_train"
+    },
+    "hyundai-rotem-lrv": {
+        "manufacturer": "Hyundai Rotem",
+        "name": "LRV",
+        "type": "light_rail_train"
     },
     "i-class": {
         "name": "I Class",
@@ -662,6 +715,36 @@
             "Vehicles": 138
         }
     },
+    "siemens-duwag-u2": {
+        "manufacturer": "Siemens/DüWag",
+        "name": "U2",
+        "type": "light_rail_train",
+        "length": 75.5,
+        "length_units": "feet",
+        "fuel": "Electric Overhead (Direct Current)"
+    },
+    "siemens-duwag-u2-ac": {
+        "manufacturer": "Siemens/DüWag",
+        "name": "U2-AC",
+        "type": "light_rail_train",
+        "length": 75.5,
+        "length_units": "feet",
+        "fuel": "Electric Overhead (Alternating Current)"
+    },
+    "siemens-sd160": {
+        "manufacturer": "Siemens",
+        "name": "SD160",
+        "type": "light_rail_train",
+        "length": 81.4,
+        "length_units": "feet",
+        "fuel": "Electric Overhead (Alternating Current)"
+    },
+    "siemens-s200": {
+        "manufacturer": "Siemens",
+        "name": "S200",
+        "type": "light_rail_train",
+        "fuel": "Electric Overhead (Alternating Current)"
+    },
     "solaris-trollino-12": {
         "manufacturer": "Solaris",
         "name": "Trollino 12",
@@ -724,8 +807,8 @@
         "fuel": "Diesel"
     },
     "victoria-shipyards-seabus": {
-        "name": "Seabus",
         "manufacturer": "Victoria Shipyards",
+        "name": "Seabus",
         "type": "passenger_ferry",
         "length": 33.54,
         "length_units": "metres",
@@ -746,9 +829,16 @@
         "name": "(Unclassed)",
         "type": "roro_ferry"
     },
+    "utdc-icts-mk-i": {
+        "manufacturer": "UTDC",
+        "name": "ICTS MK I",
+        "type": "metro_train",
+        "length": 41,
+        "length_units": "feet"
+    },
     "yarrows-shipbuilders-seabus": {
-        "name": "Seabus",
         "manufacturer": "Yarrows Shipbuilders Limited",
+        "name": "Seabus",
         "type": "passenger_ferry",
         "length": 34.29,
         "length_units": "metres",
