@@ -222,8 +222,8 @@ class Server(Bottle):
             include_maps=include_maps or full_map,
             full_map=full_map,
             regions=repositories.region.find_all(),
-            systems=repositories.system.find_all(),
-            agencies=repositories.agency.find_all(),
+            systems=[s for s in repositories.system.find_all() if s.config.visible],
+            agencies=[a for a in repositories.agency.find_all() if a.config.visible],
             is_admin=is_admin,
             last_updated=last_updated,
             theme=theme,
@@ -375,6 +375,8 @@ class Server(Bottle):
     
     def map(self, context: Context):
         positions = repositories.position.find_all(context, has_location=True)
+        if context.config.visible:
+            positions = [p for p in positions if p.context.config.visible]
         auto_refresh = self.query_cookie('auto_refresh', 'false') != 'false'
         show_route_lines = self.query_cookie('show_route_lines', 'false') != 'false'
         show_stops = self.query_cookie('show_stops', 'true') != 'false'
@@ -396,6 +398,8 @@ class Server(Bottle):
     
     def realtime_all(self, context: Context):
         positions = repositories.position.find_all(context)
+        if context.config.visible:
+            positions = [p for p in positions if p.system.config.visible]
         show_nis = self.query_cookie('show_nis', 'true') != 'false'
         if not show_nis:
             positions = [p for p in positions if p.trip or p.source == 'ais']
@@ -413,6 +417,8 @@ class Server(Bottle):
     
     def realtime_routes(self, context: Context):
         positions = repositories.position.find_all(context)
+        if context.config.visible:
+            positions = [p for p in positions if p.system.config.visible]
         show_nis = self.query_cookie('show_nis', 'true') != 'false'
         if not show_nis:
             positions = [p for p in positions if p.trip or p.source == 'ais']
@@ -427,6 +433,8 @@ class Server(Bottle):
     
     def realtime_models(self, context: Context):
         positions = repositories.position.find_all(context)
+        if context.config.visible:
+            positions = [p for p in positions if p.system.config.visible]
         show_nis = self.query_cookie('show_nis', 'true') != 'false'
         if not show_nis:
             positions = [p for p in positions if p.trip or p.source == 'ais']
@@ -444,6 +452,8 @@ class Server(Bottle):
     def realtime_speed(self, context: Context):
         self.set_cookie('speed', '1994')
         positions = repositories.position.find_all(context)
+        if context.config.visible:
+            positions = [p for p in positions if p.system.config.visible]
         show_nis = self.query_cookie('show_nis', 'true') != 'false'
         if not show_nis:
             positions = [p for p in positions if p.trip or p.source == 'ais']
@@ -458,6 +468,8 @@ class Server(Bottle):
     
     def fleet(self, context: Context):
         orders = repositories.order.find_all(context)
+        if context.config.visible:
+            orders = [o for o in orders if o.agency.config.visible]
         allocations = repositories.allocation.find_all(context.without_system())
         return self.page(
             context=context,
@@ -471,6 +483,7 @@ class Server(Bottle):
     def fleet_overview(self, context: Context, vehicle_id: str):
         if not context.agency:
             vehicles = repositories.order.find_vehicles(vehicle_id)
+            vehicles = [v for v in vehicles if v.agency.config.visible]
             if vehicles:
                 if len(vehicles) == 1:
                     vehicle = vehicles[0]
@@ -549,6 +562,7 @@ class Server(Bottle):
     def fleet_map(self, context: Context, vehicle_id: str):
         if not context.agency:
             vehicles = repositories.order.find_vehicles(vehicle_id)
+            vehicles = [v for v in vehicles if v.agency.config.visible]
             if vehicles:
                 if len(vehicles) == 1:
                     vehicle = vehicles[0]
@@ -612,6 +626,7 @@ class Server(Bottle):
     def fleet_history(self, context: Context, vehicle_id: str):
         if not context.agency:
             vehicles = repositories.order.find_vehicles(vehicle_id)
+            vehicles = [v for v in vehicles if v.agency.config.visible]
             if vehicles:
                 if len(vehicles) == 1:
                     vehicle = vehicles[0]
@@ -704,6 +719,8 @@ class Server(Bottle):
     def history_last_seen(self, context: Context):
         show_transfers = self.query_cookie('show_transfers', 'true') == 'true'
         allocations = [a for a in repositories.allocation.find_all_last_seen(context, None if show_transfers else True) if a.vehicle.visible]
+        if context.config.visible:
+            allocations = [a for a in allocations if a.context.config.visible]
         try:
             days = int(request.query['days'])
         except (KeyError, ValueError):
@@ -730,6 +747,8 @@ class Server(Bottle):
     def history_first_seen(self, context: Context):
         show_transfers = self.query_cookie('show_transfers', 'true') == 'true'
         allocations = [a for a in repositories.allocation.find_all_first_seen(context, None if show_transfers else True) if a.vehicle.visible]
+        if context.config.visible:
+            allocations = [a for a in allocations if a.context.config.visible]
         return self.page(
             context=context,
             file='history/first_seen',
@@ -751,7 +770,7 @@ class Server(Bottle):
             transfers = repositories.transfer.find_all(Context(), context)
         else:
             transfers = repositories.transfer.find_all(context, context)
-        visible_transfers = [t for t in transfers if t.new_vehicle.visible]
+        visible_transfers = [t for t in transfers if t.new_context.config.visible and t.new_vehicle.visible]
         items_per_page = 100
         start_index = (page - 1) * items_per_page
         end_index = page * items_per_page
@@ -789,6 +808,8 @@ class Server(Bottle):
     
     def routes_map(self, context: Context):
         routes = repositories.route.find_all(context)
+        if context.config.visible:
+            routes = [r for r in routes if r.system.config.visible]
         routes = [r for r in routes if r.type != RouteType.UNKNOWN]
         show_route_numbers = self.query_cookie('show_route_numbers', 'true') != 'false'
         points = repositories.point.find_all(context)
@@ -823,6 +844,7 @@ class Server(Bottle):
         route_number=route_number.replace('-and-', '/')
         if not context.system:
             routes = repositories.route.find_all(context, route_number=route_number)
+            routes = [r for r in routes if r.system.config.visible]
             if routes:
                 if len(routes) == 1:
                     route = routes[0]
@@ -847,6 +869,7 @@ class Server(Bottle):
             route = context.system.get_route(number=route_number)
         if not route:
             alt_routes = repositories.route.find_all(context.without_system(), route_number=route_number)
+            alt_routes = [r for r in alt_routes if r.system.config.visible]
             return self.page(
                 context=context,
                 file='route/invalid',
@@ -874,6 +897,7 @@ class Server(Bottle):
         route_number=route_number.replace('-and-', '/')
         if not context.system:
             routes = repositories.route.find_all(context, route_number=route_number)
+            routes = [r for r in routes if r.system.config.visible]
             if routes:
                 if len(routes) == 1:
                     route = routes[0]
@@ -898,6 +922,7 @@ class Server(Bottle):
             route = context.system.get_route(number=route_number)
         if not route:
             alt_routes = repositories.route.find_all(context.without_system(), route_number=route_number)
+            alt_routes = [r for r in alt_routes if r.system.config.visible]
             return self.page(
                 context=context,
                 file='route/invalid',
@@ -921,6 +946,7 @@ class Server(Bottle):
         route_number=route_number.replace('-and-', '/')
         if not context.system:
             routes = repositories.route.find_all(context, route_number=route_number)
+            routes = [r for r in routes if r.system.config.visible]
             if routes:
                 if len(routes) == 1:
                     route = routes[0]
@@ -945,6 +971,7 @@ class Server(Bottle):
             route = context.system.get_route(number=route_number)
         if not route:
             alt_routes = repositories.route.find_all(context.without_system(), route_number=route_number)
+            alt_routes = [r for r in alt_routes if r.system.config.visible]
             return self.page(
                 context=context,
                 file='route/invalid',
@@ -966,6 +993,7 @@ class Server(Bottle):
         route_number=route_number.replace('-and-', '/')
         if not context.system:
             routes = repositories.route.find_all(context, route_number=route_number)
+            routes = [r for r in routes if r.system.config.visible]
             if routes:
                 if len(routes) == 1:
                     route = routes[0]
@@ -990,6 +1018,7 @@ class Server(Bottle):
             route = context.system.get_route(number=route_number)
         if not route:
             alt_routes = repositories.route.find_all(context.without_system(), route_number=route_number)
+            alt_routes = [r for r in alt_routes if r.system.config.visible]
             return self.page(
                 context=context,
                 file='route/invalid',
@@ -1044,7 +1073,7 @@ class Server(Bottle):
     
     def block_overview(self, context: Context, block_id: str):
         if not context.system:
-            systems = [s for s in repositories.system.find_all() if block_id in s.blocks]
+            systems = [s for s in repositories.system.find_all() if s.config.visible and block_id in s.blocks]
             blocks = [s.get_block(block_id) for s in systems]
             if blocks:
                 if len(blocks) == 1:
@@ -1066,7 +1095,7 @@ class Server(Bottle):
             )
         block = context.system.get_block(block_id)
         if not block:
-            systems = [s for s in repositories.system.find_all() if block_id in s.blocks]
+            systems = [s for s in repositories.system.find_all() if s.config.visible and block_id in s.blocks]
             alt_blocks = [s.get_block(block_id) for s in systems]
             return self.page(
                 context=context,
@@ -1087,7 +1116,7 @@ class Server(Bottle):
     
     def block_map(self, context: Context, block_id: str):
         if not context.system:
-            systems = [s for s in repositories.system.find_all() if block_id in s.blocks]
+            systems = [s for s in repositories.system.find_all() if s.config.visible and block_id in s.blocks]
             blocks = [s.get_block(block_id) for s in systems]
             if blocks:
                 if len(blocks) == 1:
@@ -1109,7 +1138,7 @@ class Server(Bottle):
             )
         block = context.system.get_block(block_id)
         if not block:
-            systems = [s for s in repositories.system.find_all() if block_id in s.blocks]
+            systems = [s for s in repositories.system.find_all() if s.config.visible and block_id in s.blocks]
             alt_blocks = [s.get_block(block_id) for s in systems]
             return self.page(
                 context=context,
@@ -1130,7 +1159,7 @@ class Server(Bottle):
     
     def block_history(self, context: Context, block_id: str):
         if not context.system:
-            systems = [s for s in repositories.system.find_all() if block_id in s.blocks]
+            systems = [s for s in repositories.system.find_all() if s.config.visible and block_id in s.blocks]
             blocks = [s.get_block(block_id) for s in systems]
             if blocks:
                 if len(blocks) == 1:
@@ -1152,7 +1181,7 @@ class Server(Bottle):
             )
         block = context.system.get_block(block_id)
         if not block:
-            systems = [s for s in repositories.system.find_all() if block_id in s.blocks]
+            systems = [s for s in repositories.system.find_all() if s.config.visible and block_id in s.blocks]
             alt_blocks = [s.get_block(block_id) for s in systems]
             return self.page(
                 context=context,
@@ -1181,6 +1210,7 @@ class Server(Bottle):
     def trip_overview(self, context: Context, trip_id: str):
         if not context.system:
             trips = repositories.trip.find_all(context, trip_id=trip_id)
+            trips = [t for t in trips if t.system.config.visible]
             if trips:
                 if len(trips) == 1:
                     trip = trips[0]
@@ -1202,6 +1232,7 @@ class Server(Bottle):
         trip = context.system.get_trip(trip_id)
         if not trip:
             alt_trips = repositories.trip.find_all(context.without_system(), trip_id=trip_id)
+            alt_trips = [t for t in alt_trips if t.system.config.visible]
             return self.page(
                 context=context,
                 file='trip/invalid',
@@ -1223,6 +1254,7 @@ class Server(Bottle):
     def trip_map(self, context: Context, trip_id: str):
         if not context.system:
             trips = repositories.trip.find_all(context, trip_id=trip_id)
+            trips = [t for t in trips if t.system.config.visible]
             if trips:
                 if len(trips) == 1:
                     trip = trips[0]
@@ -1244,6 +1276,7 @@ class Server(Bottle):
         trip = context.system.get_trip(trip_id)
         if not trip:
             alt_trips = repositories.trip.find_all(context.without_system(), trip_id=trip_id)
+            alt_trips = [t for t in alt_trips if t.system.config.visible]
             return self.page(
                 context=context,
                 file='trip/invalid',
@@ -1263,6 +1296,7 @@ class Server(Bottle):
     def trip_history(self, context: Context, trip_id: str):
         if not context.system:
             trips = repositories.trip.find_all(context, trip_id=trip_id)
+            trips = [t for t in trips if t.system.config.visible]
             if trips:
                 if len(trips) == 1:
                     trip = trips[0]
@@ -1284,6 +1318,7 @@ class Server(Bottle):
         trip = context.system.get_trip(trip_id)
         if not trip:
             alt_trips = repositories.trip.find_all(context.without_system(), trip_id=trip_id)
+            alt_trips = [t for t in alt_trips if t.system.config.visible]
             return self.page(
                 context=context,
                 file='trip/invalid',
@@ -1390,6 +1425,7 @@ class Server(Bottle):
     def stop_overview(self, context: Context, stop_number: str):
         if not context.system:
             stops = repositories.stop.find_all(context, stop_number=stop_number)
+            stops = [s for s in stops if s.system.config.visible]
             if stops:
                 if len(stops) == 1:
                     stop = stops[0]
@@ -1414,6 +1450,7 @@ class Server(Bottle):
             stop = context.system.get_stop(number=stop_number)
         if not stop:
             alt_stops = repositories.stop.find_all(context.without_system(), stop_number=stop_number)
+            alt_stops = [s for s in alt_stops if s.system.config.visible]
             return self.page(
                 context=context,
                 file='stop/invalid',
@@ -1463,6 +1500,7 @@ class Server(Bottle):
     def stop_map(self, context: Context, stop_number: str):
         if not context.system:
             stops = repositories.stop.find_all(context, stop_number=stop_number)
+            stops = [s for s in stops if s.system.config.visible]
             if stops:
                 if len(stops) == 1:
                     stop = stops[0]
@@ -1487,6 +1525,7 @@ class Server(Bottle):
             stop = context.system.get_stop(number=stop_number)
         if not stop:
             alt_stops = repositories.stop.find_all(context.without_system(), stop_number=stop_number)
+            alt_stops = [s for s in alt_stops if s.system.config.visible]
             return self.page(
                 context=context,
                 file='stop/invalid',
@@ -1515,6 +1554,7 @@ class Server(Bottle):
     def stop_schedule(self, context: Context, stop_number: str):
         if not context.system:
             stops = repositories.stop.find_all(context, stop_number=stop_number)
+            stops = [s for s in stops if s.system.config.visible]
             if stops:
                 if len(stops) == 1:
                     stop = stops[0]
@@ -1539,6 +1579,7 @@ class Server(Bottle):
             stop = context.system.get_stop(number=stop_number)
         if not stop:
             alt_stops = repositories.stop.find_all(context.without_system(), stop_number=stop_number)
+            alt_stops = [s for s in alt_stops if s.system.config.visible]
             return self.page(
                 context=context,
                 file='stop/invalid',
@@ -1567,6 +1608,7 @@ class Server(Bottle):
     def stop_schedule_date(self, context: Context, stop_number: str, date_string: str):
         if not context.system:
             stops = repositories.stop.find_all(context, stop_number=stop_number)
+            stops = [s for s in stops if s.system.config.visible]
             if stops:
                 if len(stops) == 1:
                     stop = stops[0]
@@ -1591,6 +1633,7 @@ class Server(Bottle):
             stop = context.system.get_stop(number=stop_number)
         if not stop:
             alt_stops = repositories.stop.find_all(context.without_system(), stop_number=stop_number)
+            alt_stops = [s for s in alt_stops if s.system.config.visible]
             return self.page(
                 context=context,
                 file='stop/invalid',
@@ -1635,6 +1678,7 @@ class Server(Bottle):
             lon = float(lon)
             size = 0.0015
             stops = repositories.stop.find_all(context, lat=lat - (size / 2), lon=lon - (size / 2), size=size)
+            stops = [s for s in stops if s.system.config.visible]
         else:
             stops = []
         return self.page(
@@ -1719,7 +1763,7 @@ class Server(Bottle):
     
     def random(self, context: Context):
         self.set_cookie('random', 'kumquat')
-        systems = list(repositories.system.find_all())
+        systems = [s for s in repositories.system.find_all() if s.config.visible]
         system = random.choice(systems)
         context = system.context
         options = ['route', 'stop', 'trip']
@@ -1806,6 +1850,8 @@ class Server(Bottle):
         else:
             last_updated_text = None
         positions = sorted(repositories.position.find_all(context, has_location=True), key=lambda p: p.lat)
+        if context.config.visible:
+            positions = [p for p in positions if p.system.config.visible]
         return {
             'positions': [p.get_json() for p in positions],
             'last_updated': last_updated_text
@@ -1827,6 +1873,8 @@ class Server(Bottle):
         lon = float(request.query['lon'])
         size = float(request.query.get('size', 0.01))
         stops = repositories.stop.find_all(context, lat=lat, lon=lon, size=size)
+        if context.config.visible:
+            stops = [s for s in stops if s.system.config.visible]
         if context.system:
             context.system.update_stop_caches([s.id for s in stops])
         else:
@@ -1840,6 +1888,8 @@ class Server(Bottle):
     
     def api_route_indicators(self, context: Context):
         routes = repositories.route.find_all(context)
+        if context.config.visible:
+            routes = [r for r in routes if r.system.config.visible]
         if context.system:
             context.system.update_route_caches([r.id for r in routes])
         else:
@@ -1873,6 +1923,8 @@ class Server(Bottle):
             if include_stops:
                 matches += repositories.stop.find_matches(context, query)
         matches = sorted([m for m in matches if m.value > 0])
+        if context.config.visible:
+            matches = [m for m in matches if m.context.config.visible]
         min = page * count
         max = min + count
         return {

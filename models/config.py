@@ -39,9 +39,10 @@ class Config:
     remote_id: int | None = None
     show_occupancy: bool = True
     show_stop_number: bool = True
-    vehicle_name_length: int | None = None
     timezone: ZoneInfo = field(default_factory=lambda: settings.current.province.default_timezone)
-
+    vehicle_name_length: int | None = None
+    visible: bool = True
+    
     @property
     def gtfs_enabled(self) -> bool:
         return self.enabled and bool(self.gtfs_url or self.force_gtfs_enabled)

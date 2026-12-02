@@ -165,6 +165,7 @@
         "realtime_ais": true,
         "realtime_update_frequency": 2,
         "realtime_url": "https://gtfsapi.translink.ca/v3/gtfsposition?apikey=$TRANSLINK_API_KEY",
-        "show_occupancy": false
+        "show_occupancy": false,
+        "visible": false
     }
 }
