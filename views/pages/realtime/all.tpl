@@ -105,7 +105,7 @@
                                 <thead>
                                     <tr>
                                         <th>{{ agency.context.format_model_category() }}</th>
-                                        % if not context.system:
+                                        % if not context.system and not agency.default_system:
                                             <th class="desktop-only">System</th>
                                         % end
                                         % if agency.config.enable_realtime_trips:

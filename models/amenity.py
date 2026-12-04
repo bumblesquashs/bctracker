@@ -30,6 +30,8 @@ class Amenity(IntEnum):
                 return 'CCTV cameras'
             case Amenity.WIFI:
                 return 'WIFI'
+            case Amenity.BIKE_RACK:
+                return 'Bike rack'
             case Amenity.DINING:
                 return 'Dining'
             case Amenity.GIFT_SHOP:

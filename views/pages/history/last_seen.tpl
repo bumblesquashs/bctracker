@@ -196,7 +196,7 @@
                                     <tr>
                                         <th>{{ agency.context.format_model_category() }}</th>
                                         <th>Last Seen</th>
-                                        % if not context.system:
+                                        % if not context.system and not agency.default_system:
                                             <th class="non-mobile">System</th>
                                         % end
                                         % if agency.config.enable_realtime_trips:
@@ -238,12 +238,12 @@
                                                 <td class="non-desktop">
                                                     <div class="column">
                                                         {{ allocation.last_date.format_short() }}
-                                                        % if not context.system:
+                                                        % if not context.system and not agency.default_system:
                                                             <span class="mobile-only smaller-font">{{ allocation.context }}</span>
                                                         % end
                                                     </div>
                                                 </td>
-                                                % if not context.system:
+                                                % if not context.system and not agency.default_system:
                                                     <td class="non-mobile">{{ allocation.context }}</td>
                                                 % end
                                                 % if agency.config.enable_realtime_trips:
@@ -319,12 +319,12 @@
                                                 <td class="non-desktop">
                                                     <div class="column">
                                                         {{ allocation.last_date.format_short() }}
-                                                        % if not context.system:
+                                                        % if not context.system and not agency.default_system:
                                                             <span class="mobile-only smaller-font">{{ allocation.context }}</span>
                                                         % end
                                                     </div>
                                                 </td>
-                                                % if not context.system:
+                                                % if not context.system and not agency.default_system:
                                                     <td class="non-mobile">{{ allocation.context }}</td>
                                                 % end
                                                 % if agency.config.enable_realtime_trips:

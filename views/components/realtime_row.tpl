@@ -15,12 +15,12 @@
                     % include('components/adherence', adherence=position.adherence)
                 </div>
             </div>
-            % if not context.system:
+            % if not context.system and not agency.default_system:
                 <span class="non-desktop smaller-font">{{ position.context }}</span>
             % end
         </div>
     </td>
-    % if not context.system:
+    % if not context.system and not agency.default_system:
         <td class="desktop-only">{{ position.context }}</td>
     % end
     % if enable_realtime_trips:

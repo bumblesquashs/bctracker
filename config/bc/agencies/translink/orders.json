@@ -1,43 +1,5 @@
 [
     {
-        "year": 2007,
-        "model": "nova-bus-lfs-2",
-        "livery": "sweep-r-west-van-light",
-        "amenities": {
-            "air_conditioned": false
-        },
-        "vehicles": [
-            { "low": 701, "high": 706 }
-        ]
-    },
-    {
-        "year": 2009,
-        "model": "nova-bus-lfs-3",
-        "livery": "sweep-r-west-van-light",
-        "amenities": {
-            "air_conditioned": false
-        },
-        "vehicles": [
-            { "low": 901, "high": 909 }
-        ]
-    },
-    {
-        "year": 2012,
-        "model": "new-flyer-xd40",
-        "livery": "sweep-r-west-van-light",
-        "vehicles": [
-            { "low": 1201, "high": 1217 }
-        ]
-    },
-    {
-        "year": 2016,
-        "model": "new-flyer-xd40",
-        "vehicles": [
-            { "low": 1601, "high": 1605, "livery": "sweep-r-west-van-charcoal" },
-            { "low": 1606, "high": 1614, "livery": "sweep-r-charcoal" }
-        ]
-    },
-    {
         "year": 2005,
         "model": "new-flyer-e40lf",
         "livery": "sweep-r-charcoal",
@@ -428,6 +390,9 @@
         "year": 2018,
         "model": "new-flyer-xde60",
         "livery": "rapidbus",
+        "amenities": {
+            "wifi": true
+        },
         "vehicles": [
             { "low": 18001, "high": 18063 }
         ]
@@ -476,6 +441,9 @@
         "year": 2019,
         "model": "new-flyer-xde60",
         "livery": "rapidbus",
+        "amenities": {
+            "wifi": true
+        },
         "vehicles": [
             { "low": 19001, "high": 19047 }
         ]
@@ -534,6 +502,9 @@
         "year": 2021,
         "model": "new-flyer-xde60",
         "livery": "blue-top",
+        "amenities": {
+            "wifi": true
+        },
         "vehicles": [
             { "low": 21001, "high": 21025 }
         ]
@@ -560,6 +531,9 @@
     {
         "year": 2022,
         "model": "new-flyer-xde60",
+        "amenities": {
+            "wifi": true
+        },
         "vehicles": [
             { "low": 22001, "high": 22005, "livery": "blue-top" },
             { "low": 22006, "high": 22015, "livery": "rapidbus" }
@@ -569,6 +543,9 @@
         "year": 2023,
         "model": "new-flyer-xde60",
         "livery": "blue-top",
+        "amenities": {
+            "wifi": true
+        },
         "vehicles": [
             { "low": 23001, "high": 23015 }
         ]
@@ -601,6 +578,9 @@
         "year": 2024,
         "model": "new-flyer-xde60",
         "livery": "blue-top",
+        "amenities": {
+            "wifi": true
+        },
         "vehicles": [
             { "low": 24001, "high": 24016 }
         ]
@@ -672,7 +652,7 @@
     {
         "year": 2026,
         "model": "chevrolet-girardin-4500-g5",
-        "livery": "blue-charcoal-sweep",
+        "livery": "blue-sweep-charcoal",
         "vehicles": [
             { "low": 26601, "high": 26624 }
         ]
@@ -680,7 +660,7 @@
     {
         "year": 2027,
         "model": "solaris-trollino-12",
-        "livery": "blue-charcoal-sweep",
+        "livery": "blue-sweep-charcoal",
         "vehicles": [
             { "low": 27001, "high": 27183 }
         ]
@@ -688,9 +668,95 @@
     {
         "year": 2028,
         "model": "solaris-trollino-18",
-        "livery": "blue-charcoal-sweep",
+        "livery": "blue-sweep-charcoal",
         "vehicles": [
             { "low": 28201, "high": 28292 }
+        ]
+    },
+    {
+        "year": 2007,
+        "model": "nova-bus-lfs-2",
+        "livery": "sweep-r-west-van-light",
+        "amenities": {
+            "air_conditioned": false
+        },
+        "id_prefix": 80,
+        "vehicles": [
+            { "low": 701, "high": 706 }
+        ]
+    },
+    {
+        "year": 2009,
+        "model": "nova-bus-lfs-3",
+        "livery": "sweep-r-west-van-light",
+        "amenities": {
+            "air_conditioned": false
+        },
+        "id_prefix": 80,
+        "vehicles": [
+            { "low": 901, "high": 909 }
+        ]
+    },
+    {
+        "year": 2012,
+        "model": "new-flyer-xd40",
+        "livery": "sweep-r-west-van-light",
+        "id_prefix": 8,
+        "vehicles": [
+            { "low": 1201, "high": 1217 }
+        ]
+    },
+    {
+        "year": 2016,
+        "model": "new-flyer-xd40",
+        "livery": "sweep-r-charcoal",
+        "vehicles": [
+            { "id": 16601, "name": 1601 },
+            { "id": 16602, "name": 1602 },
+            { "id": 16603, "name": 1603 },
+            { "id": 16604, "name": 1604 },
+            { "id": 16605, "name": 1605 },
+            { "id": 16139, "name": 1606 },
+            { "id": 16140, "name": 1607 },
+            { "id": 16131, "name": 1608 },
+            { "id": 16138, "name": 1609 },
+            { "id": 16134, "name": 1610 },
+            { "id": 16135, "name": 1611 },
+            { "id": 16136, "name": 1612 },
+            { "id": 16132, "name": 1613 },
+            { "id": 16133, "name": 1614 }
+        ]
+    },
+    {
+        "year": 1976,
+        "model": "yarrows-shipbuilders-seabus",
+        "vehicles": [
+            { "id": "burrard-beaver", "name": "Burrard Beaver", "livery": "sweep-r-charcoal" },
+            { "id": "burrard-otter", "name": "Burrard Otter", "livery": "sweep" }
+        ]
+    },
+    {
+        "year": 2009,
+        "model": "victoria-shipyards-seabus",
+        "livery": "sweep-r-charcoal",
+        "vehicles": [
+            { "id": "burrard-pacific-breeze", "name": "Burrard Pacific Breeze" }
+        ]
+    },
+    {
+        "year": 2014,
+        "model": "damen-seabus",
+        "livery": "sweep-r-charcoal",
+        "vehicles": [
+            { "id": "burrard-otter-ii", "name": "Burrard Otter II" }
+        ]
+    },
+    {
+        "year": 2019,
+        "model": "damen-seabus",
+        "livery": "sweep-r-charcoal",
+        "vehicles": [
+            { "id": "burrard-chinook", "name": "Burrard Chinook" }
         ]
     }
 ]
