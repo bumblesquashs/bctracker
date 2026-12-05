@@ -146,6 +146,7 @@
         "amenities": {
             "accessible": true,
             "air_conditioned": true,
+            "bike_rack": true,
             "cctv": true
         }
     },
