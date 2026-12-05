@@ -96,6 +96,12 @@ class GTFSService:
         if context.config.enable_blocks:
             block_trips = {}
             for trip in trips:
+                block_id = trip.block_id
+                if context.config.trim_block_prefixes:
+                    for prefix in context.config.trim_block_prefixes:
+                        if block_id.startswith(prefix):
+                            block_id = block_id[len(prefix):]
+                            break
                 block_trips.setdefault(trip.block_id, []).append(trip)
             context.system.blocks = {id: Block(context.agency, context.system, id, trips) for id, trips in block_trips.items()}
         
