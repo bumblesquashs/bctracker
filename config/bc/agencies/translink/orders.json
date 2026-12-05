@@ -1,43 +1,5 @@
 [
     {
-        "year": 2007,
-        "model": "nova-bus-lfs-2",
-        "livery": "sweep-r-west-van-light",
-        "amenities": {
-            "air_conditioned": false
-        },
-        "vehicles": [
-            { "low": 701, "high": 706 }
-        ]
-    },
-    {
-        "year": 2009,
-        "model": "nova-bus-lfs-3",
-        "livery": "sweep-r-west-van-light",
-        "amenities": {
-            "air_conditioned": false
-        },
-        "vehicles": [
-            { "low": 901, "high": 909 }
-        ]
-    },
-    {
-        "year": 2012,
-        "model": "new-flyer-xd40",
-        "livery": "sweep-r-west-van-light",
-        "vehicles": [
-            { "low": 1201, "high": 1217 }
-        ]
-    },
-    {
-        "year": 2016,
-        "model": "new-flyer-xd40",
-        "vehicles": [
-            { "low": 1601, "high": 1605, "livery": "sweep-r-west-van-charcoal" },
-            { "low": 1606, "high": 1614, "livery": "sweep-r-charcoal" }
-        ]
-    },
-    {
         "year": 2005,
         "model": "new-flyer-e40lf",
         "livery": "sweep-r-charcoal",
@@ -428,6 +390,9 @@
         "year": 2018,
         "model": "new-flyer-xde60",
         "livery": "rapidbus",
+        "amenities": {
+            "wifi": true
+        },
         "vehicles": [
             { "low": 18001, "high": 18063 }
         ]
@@ -476,6 +441,9 @@
         "year": 2019,
         "model": "new-flyer-xde60",
         "livery": "rapidbus",
+        "amenities": {
+            "wifi": true
+        },
         "vehicles": [
             { "low": 19001, "high": 19047 }
         ]
@@ -534,6 +502,9 @@
         "year": 2021,
         "model": "new-flyer-xde60",
         "livery": "blue-top",
+        "amenities": {
+            "wifi": true
+        },
         "vehicles": [
             { "low": 21001, "high": 21025 }
         ]
@@ -560,6 +531,9 @@
     {
         "year": 2022,
         "model": "new-flyer-xde60",
+        "amenities": {
+            "wifi": true
+        },
         "vehicles": [
             { "low": 22001, "high": 22005, "livery": "blue-top" },
             { "low": 22006, "high": 22015, "livery": "rapidbus" }
@@ -569,6 +543,9 @@
         "year": 2023,
         "model": "new-flyer-xde60",
         "livery": "blue-top",
+        "amenities": {
+            "wifi": true
+        },
         "vehicles": [
             { "low": 23001, "high": 23015 }
         ]
@@ -601,6 +578,9 @@
         "year": 2024,
         "model": "new-flyer-xde60",
         "livery": "blue-top",
+        "amenities": {
+            "wifi": true
+        },
         "vehicles": [
             { "low": 24001, "high": 24016 }
         ]
@@ -700,13 +680,9 @@
         "amenities": {
             "air_conditioned": false
         },
+        "id_prefix": 80,
         "vehicles": [
-            { "id": 80701, "name": 701 },
-            { "id": 80702, "name": 702 },
-            { "id": 80703, "name": 703 },
-            { "id": 80704, "name": 704 },
-            { "id": 80705, "name": 705 },
-            { "id": 80706, "name": 706 }
+            { "low": 701, "high": 706 }
         ]
     },
     {
@@ -716,40 +692,18 @@
         "amenities": {
             "air_conditioned": false
         },
+        "id_prefix": 80,
         "vehicles": [
-            { "id": 80901, "name": 901 },
-            { "id": 80902, "name": 902 },
-            { "id": 80903, "name": 903 },
-            { "id": 80904, "name": 904 },
-            { "id": 80905, "name": 905 },
-            { "id": 80906, "name": 906 },
-            { "id": 80907, "name": 907 },
-            { "id": 80908, "name": 908 },
-            { "id": 80909, "name": 909 }
+            { "low": 901, "high": 909 }
         ]
     },
     {
         "year": 2012,
         "model": "new-flyer-xd40",
         "livery": "sweep-r-west-van-light",
+        "id_prefix": 8,
         "vehicles": [
-            { "id": 81201, "name": 1201 },
-            { "id": 81202, "name": 1202 },
-            { "id": 81203, "name": 1203 },
-            { "id": 81204, "name": 1204 },
-            { "id": 81205, "name": 1205 },
-            { "id": 81206, "name": 1206 },
-            { "id": 81207, "name": 1207 },
-            { "id": 81208, "name": 1208 },
-            { "id": 81209, "name": 1209 },
-            { "id": 81210, "name": 1210 },
-            { "id": 81211, "name": 1211 },
-            { "id": 81212, "name": 1212 },
-            { "id": 81213, "name": 1213 },
-            { "id": 81214, "name": 1214 },
-            { "id": 81215, "name": 1215 },
-            { "id": 81216, "name": 1216 },
-            { "id": 81217, "name": 1217 }
+            { "low": 1201, "high": 1217 }
         ]
     },
     {

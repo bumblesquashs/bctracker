@@ -311,8 +311,10 @@ class Server(Bottle):
                 kwargs['context'] = self.query_context()
             start_time = time()
             services.cron.server_loading = True
-            result = callback(*args, **kwargs)
-            services.cron.server_loading = False
+            try:
+                result = callback(*args, **kwargs)
+            finally:
+                services.cron.server_loading = False
             end_time = time()
             duration = end_time - start_time
             if duration >= 10:
