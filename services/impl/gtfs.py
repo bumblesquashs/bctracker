@@ -117,7 +117,8 @@ class GTFSService:
             else:
                 remove(data_zip_path)
             context.system.gtfs_downloaded = False
-        with requests.get(context.config.format_gtfs_url(), stream=True) as r:
+        headers = {'User-Agent': 'BCTracker'}
+        with requests.get(context.config.format_gtfs_url(), headers=headers, stream=True) as r:
             with open(data_zip_path, 'wb') as f:
                 for chunk in r.iter_content(128):
                     f.write(chunk)

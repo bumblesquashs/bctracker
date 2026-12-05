@@ -14,8 +14,10 @@
     "config": {
         "ais_colour": "FF3503",
         "default_model_category": "ferry",
+        "enable_blocks": false,
         "enable_realtime_trips": false,
-        "enabled": false,
+        "enabled": true,
+        "gtfs_url": "https://hullo.com/gtfs/gtfs-hullo.zip",
         "realtime_ais": true,
         "show_occupancy": false
     }
