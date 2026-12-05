@@ -39,8 +39,9 @@ class Config:
     remote_id: int | None = None
     show_occupancy: bool = True
     show_stop_number: bool = True
-    vehicle_name_length: int | None = None
     timezone: ZoneInfo = field(default_factory=lambda: settings.current.province.default_timezone)
+    trim_block_prefixes: list[str] = field(default_factory=list)
+    vehicle_name_length: int | None = None
 
     @property
     def gtfs_enabled(self) -> bool:
