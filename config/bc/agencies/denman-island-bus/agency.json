@@ -1,6 +1,6 @@
 {
     "name": "Denman Island Bus",
-    "website": "https://www.denmanislandbus.ca",
+    "website": "https://denmanislandbus.ca",
     "default_system": "denman-island",
     "config": {
         "default_model_category": "bus",

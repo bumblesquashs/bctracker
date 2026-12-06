@@ -47,6 +47,7 @@ a {
     color: #2489CE;
     text-shadow: 0 1px 0 #FFFFFF;
     text-decoration: underline;
+    --image-color: #2489CE;
 }
 
 body {
@@ -247,14 +248,11 @@ table tr.table-button:hover {
     text-shadow: none;
 }
 
-#search-results {
-    --image-color: #000000;
-}
-
 #search-results .result {
     color: #000000;
     text-shadow: none;
     background-image: linear-gradient(#FFFFFF, #F1F1F1);
+    --image-color: #000000;
 }
 
 #search-results .result:hover {

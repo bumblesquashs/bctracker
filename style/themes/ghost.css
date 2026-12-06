@@ -54,6 +54,7 @@
 
 a {
     color: #0040FF;
+    --image-color: #0040FF;
 }
 
 body {
@@ -186,12 +187,9 @@ table tr.table-button:hover {
     color: #888888;
 }
 
-#search-results {
-    --image-color: #666666;
-}
-
 #search-results .result {
     color: #000000;
+    --image-color: #666666;
 }
 
 #search-results .result:hover {

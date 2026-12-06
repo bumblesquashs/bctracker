@@ -316,6 +316,7 @@ table tr.table-button {
     align-items: center;
     color: var(--navigation-bar-foreground);
     --image-size: 28px;
+    --image-color: var(--navigation-bar-foreground);
 }
 
 #navigation-bar .navigation-button.disabled {
@@ -356,6 +357,7 @@ table tr.table-button {
     font-weight: normal;
     color: var(--navigation-menu-foreground);
     --image-size: 24px;
+    --image-color: var(--navigation-bar-foreground);
 }
 
 #navigation-menu .menu-button.disabled {
@@ -593,6 +595,7 @@ table tr.table-button {
     gap: 10px;
     color: var(--navigation-bar-foreground);
     --image-size: 24px;
+    --image-color: var(--navigation-bar-foreground);
 }
 
 .adherence-indicator {
@@ -619,6 +622,11 @@ table tr.table-button {
 .agency-logo {
     width: 24px;
     height: 24px;
+}
+
+.agency-logo.large {
+    width: 40px;
+    height: 40px;
 }
 
 .align-middle {
@@ -1689,6 +1697,10 @@ table tr.table-button {
     width: 10px;
     height: 10px;
     border-radius: 2px;
+}
+
+.smaller-font {
+    --image-size: 14px;
 }
 
 .status {

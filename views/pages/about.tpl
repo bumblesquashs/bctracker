@@ -6,27 +6,53 @@
 </div>
 
 <div class="page-container">
-    <div class="container flex-3">
+    <div class="container flex-1">
         <div class="section">
+            <div class="header" onclick="toggleSection(this)">
+                <h2>{{ province.site_name }}</h2>
+                % include('components/toggle')
+            </div>
             <div class="content">
                 <p>
                     {{ province.site_name }} is a browser for <a href="https://gtfs.org">GTFS</a> (General Transit Feed Specification) static and realtime data from transit agencies around {{ province }}.
                     The data is presented here for the use of whoever is interested, with the goal of making it easier to browse schedules and track down vehicles in {{ province.code }} communities.
                 </p>
-                <p>Currently, we include information from these transit agencies:</p>
-                <div class="column gap-5">
+            </div>
+        </div>
+        <div class="section">
+            <div class="header" onclick="toggleSection(this)">
+                <h2>Available Agencies</h2>
+                % include('components/toggle')
+            </div>
+            <div class="content">
+                <div class="info-box">
                     % for agency in agencies:
-                        <div class="row">
-                            % include('components/agency_logo')
-                            <a href="{{ agency.website }}" target="_blank">{{ agency }}</a>
+                        <div class="column section gap-5">
+                            <div class="row">
+                                % include('components/agency_logo', size='large')
+                                <div class="column">
+                                    <h3>{{ agency }}</h3>
+                                    % if agency.website:
+                                        <a class="row gap-5 smaller-font" href="{{ agency.website }}" target="_blank">
+                                            {{ agency.display_website }}
+                                            % include('components/svg', name='action/open-in-new')
+                                        </a>
+                                    % end
+                                </div>
+                            </div>
+                            % if agency.disclaimer:
+                                <div class="smaller-font lighter-text">{{ agency.disclaimer }}</div>
+                            % end
                         </div>
                     % end
                 </div>
             </div>
         </div>
+    </div>
+    <div class="container flex-2">
         <div class="section">
             <div class="header" onclick="toggleSection(this)">
-                <h2>Frequently Asked Questions</h2>
+                <h2>FAQs</h2>
                 % include('components/toggle')
             </div>
             <div class="content">
@@ -53,6 +79,8 @@
                                 <p>
                                     Not all transit systems were added to BCTracker at the same time, so some have history going further back than others.
                                     The oldest is Victoria, which was the only system available when BCTracker was created in 2020.
+                                </p>
+                                <p>
                                     After some significant improvements to the website code in 2021, we added support for the other six transit systems with the first generation of NextRide technology.
                                     This process continued in 2022 with the rollout of the second generation of NextRide.
                                 </p>
@@ -112,6 +140,21 @@
                 </div>
             </div>
         </div>
+    </div>
+    <div class="sidebar container flex-1">
+        <div class="section">
+            <div class="header" onclick="toggleSection(this)">
+                <h2>Contact</h2>
+                % include('components/toggle')
+            </div>
+            <div class="content">
+                <p>
+                    If you are curious about {{ province.site_name }}, have questions, or something seems broken, you can contact us directly by emailing <a href="mailto:james@bctracker.ca">james@bctracker.ca</a>.
+                    You can also chat with us more casually on the <a href="https://discord.gg/uMbxREE5b7">BCTracker Discord server</a> where we talk about transit in BC and occasionally discuss upcoming features for the website.
+                </p>
+                <i> - James & Perrin, {{ today.year }} </i> 
+            </div>  
+        </div>
         <div class="section">
             <div class="header" onclick="toggleSection(this)">
                 <h2>About the Developers</h2>
@@ -138,21 +181,6 @@
                     % end
                 </p>
             </div>
-        </div>
-    </div>
-    <div class="sidebar container flex-1">
-        <div class="section">
-            <div class="header" onclick="toggleSection(this)">
-                <h2>Contact</h2>
-                % include('components/toggle')
-            </div>
-            <div class="content">
-                <p>
-                    If you are curious about {{ province.site_name }}, have questions, or something seems broken, you can contact us directly by emailing <a href="mailto:james@bctracker.ca">james@bctracker.ca</a>.
-                    You can also chat with us more casually on the <a href="https://discord.gg/uMbxREE5b7">BCTracker Discord server</a> where we talk about transit in BC and occasionally discuss upcoming features for the website.
-                </p>
-                <i> - James & Perrin, {{ today.year }} </i> 
-            </div>  
         </div>
     </div>
 </div>
