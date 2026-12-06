@@ -8,6 +8,7 @@ if TYPE_CHECKING:
 from dataclasses import dataclass
 
 from models.adherence import Adherence
+from models.date import Date
 from models.occupancy import Occupancy
 from models.row import Row
 from models.timestamp import Timestamp
@@ -34,6 +35,7 @@ class Position:
     adherence: Adherence | None = None
     occupancy: Occupancy | None = None
     timestamp: Timestamp | None = None
+    start_date: Date | None = None
     source: str | None = None
     offline: bool = False
     
@@ -41,26 +43,34 @@ class Position:
     def from_db(cls, row: Row):
         '''Returns a position initialized from the given database row'''
         context = row.context()
-        vehicle = context.find_vehicle(row['vehicle_id'])
-        trip_id = row['trip_id']
-        stop_id = row['stop_id']
-        block_id = row['block_id']
-        route_id = row['route_id']
-        sequence = row['sequence']
-        lat = row['lat']
-        lon = row['lon']
-        bearing = row['bearing']
-        speed = row['speed']
         adherence_value = row['adherence']
         layover = row['layover'] == 1
         if adherence_value is None:
             adherence = None
         else:
             adherence = Adherence(adherence_value, layover)
-        occupancy = Occupancy.from_db(row['occupancy'])
-        timestamp = Timestamp.parse(row['timestamp'], context.config.timezone)
-        source = row['source']
-        return cls(context.system, vehicle, trip_id, stop_id, block_id, route_id, sequence, lat, lon, bearing, speed, adherence, occupancy, timestamp, source)
+        try:
+            start_date = Date.parse(row['start_date'], context.config.timezone)
+        except:
+            start_date = None
+        return cls(
+            system=context.system,
+            vehicle=context.find_vehicle(row['vehicle_id']),
+            trip_id = row['trip_id'],
+            stop_id = row['stop_id'],
+            block_id = row['block_id'],
+            route_id = row['route_id'],
+            sequence = row['sequence'],
+            lat = row['lat'],
+            lon = row['lon'],
+            bearing = row['bearing'],
+            speed = row['speed'],
+            adherence=adherence,
+            occupancy=Occupancy.from_db(row['occupancy']),
+            timestamp=Timestamp.parse(row['timestamp'], context.config.timezone),
+            start_date=start_date,
+            source = row['source'],
+        )
     
     @property
     def context(self):

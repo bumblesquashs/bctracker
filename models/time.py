@@ -147,8 +147,6 @@ class Time:
         while minute >= 60:
             minute -= 60
             hour += 1
-        while hour >= 30:
-            hour -= 24
         
         if self.second is None:
             second = None
@@ -166,8 +164,6 @@ class Time:
         while minute < 0:
             minute += 60
             hour -= 1
-        while hour < 0:
-            hour += 24
         
         if self.second is None:
             second = None

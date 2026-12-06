@@ -98,14 +98,14 @@ class RealtimeService:
                 date = context.today
                 time = context.now
                 
-                if position.block:
-                    if position.block.get_end_time().hour >= 28 and time.hour < 6:
-                        # Assumption: blocks ending after 4am do not start until after 6am
-                        date = date.previous()
+                if position.start_date and position.start_date != date:
+                    relative_date = date
+                    date = position.start_date
+                    while relative_date > date:
+                        relative_date = relative_date.previous()
                         time.hour += 24
-                    elif position.block.get_start_time().hour < 4 and time.hour >= 26:
-                        # Assumption: blocks starting before 4am do not end after 2am
-                        date = date.next()
+                    while relative_date < date:
+                        relative_date = relative_date.next()
                         time.hour -= 24
                 
                 allocation = repositories.allocation.find_active(context.without_system(), vehicle.id)

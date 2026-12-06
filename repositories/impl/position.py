@@ -7,6 +7,7 @@ from google.transit.gtfs_realtime_pb2 import _VEHICLEPOSITION_OCCUPANCYSTATUS
 
 from models.adherence import Adherence
 from models.context import Context
+from models.date import Date
 from models.occupancy import Occupancy
 from models.position import Position
 from models.timestamp import Timestamp
@@ -84,6 +85,11 @@ class PositionRepository:
                 occupancy = Occupancy.NO_DATA_AVAILABLE
         except KeyError:
             occupancy = Occupancy.NO_DATA_AVAILABLE
+        try:
+            start_date_string = data.trip.start_date
+            start_date = Date.parse(start_date_string, context.config.timezone, '%Y%m%d').format_db()
+        except:
+            start_date = None
         values = {
             'agency_id': context.agency_id,
             'vehicle_id': vehicle_id,
@@ -98,6 +104,7 @@ class PositionRepository:
             'bearing': bearing,
             'speed': speed,
             'occupancy': occupancy.name,
+            'start_date': start_date,
             'source': 'gtfs',
         }
         if adherence:
