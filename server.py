@@ -1696,7 +1696,7 @@ class Server(Bottle):
         return self.page(
             context=context,
             file='health',
-            title='Health',
+            title='System Health',
             path=['health'],
             positions=positions,
             allocations=allocations,
