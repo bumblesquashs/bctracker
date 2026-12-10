@@ -8,6 +8,7 @@ import cherrypy as cp
 
 from database import Database
 
+from models.adherence import Adherence
 from models.context import Context
 from models.date import Date
 from models.download import DownloadTrigger
@@ -88,6 +89,7 @@ class Server(Bottle):
         self.add('/stops/<stop_number>/schedule/<date_string:re:\\d{4}-\\d{2}-\\d{2}>', self.stop_schedule_date)
         self.add('/about', self.about)
         self.add('/nearby', self.nearby)
+        self.add('/health', self.health)
         self.add('/themes', self.themes)
         self.add('/personalize', self.personalize)
         self.add('/favourites', self.favourites)
@@ -1650,6 +1652,57 @@ class Server(Bottle):
             lat=lat,
             lon=lon,
             stops=stops
+        )
+    
+    def health(self, context: Context):
+        positions = repositories.position.find_all(context)
+        allocations = [a for a in repositories.allocation.find_all_last_seen(context, None) if a.vehicle.visible]
+        average_adherence = Adherence.average([p.adherence for p in positions if p.adherence])
+
+        data_by_system = {}
+        if context.system:
+            records = repositories.record.find_since(context, context.today - timedelta(days=30))
+            records_by_date = {}
+            for record in records:
+                records_by_date.setdefault(record.date, []).append(record)
+            blocks = context.system.get_blocks()
+            routes = repositories.route.find_all(context)
+            non_trackable_routes = {r for r in routes if r.type != RouteType.BUS}
+            if non_trackable_routes:
+                blocks = [b for b in blocks if set(b.get_routes()).isdisjoint(non_trackable_routes)]
+            data_by_system[context.system] = {
+                'records': records_by_date,
+                'blocks': blocks,
+            }
+            history_systems = [context.system]
+        else:
+            history_systems = [s for s in repositories.system.find_all() if s.config.realtime_enabled and s.config.enable_realtime_trips]
+            if context.agency:
+                history_systems = [s for s in history_systems if s.agency == context.agency]
+            for system in history_systems:
+                records = repositories.record.find_since(system.context, system.context.today - timedelta(days=7))
+                records_by_date = {}
+                for record in records:
+                    records_by_date.setdefault(record.date, []).append(record)
+                blocks = system.get_blocks()
+                routes = repositories.route.find_all(system.context)
+                non_trackable_routes = [r for r in routes if r.type != RouteType.BUS]
+                if non_trackable_routes:
+                    blocks = [b for b in blocks if set(b.get_routes()).isdisjoint(non_trackable_routes)]
+                data_by_system[system] = {
+                    'records': records_by_date,
+                    'blocks': blocks,
+                }
+        return self.page(
+            context=context,
+            file='health',
+            title='Health',
+            path=['health'],
+            positions=positions,
+            allocations=allocations,
+            average_adherence=average_adherence,
+            history_systems=history_systems,
+            data_by_system=data_by_system,
         )
     
     def themes(self, context: Context):

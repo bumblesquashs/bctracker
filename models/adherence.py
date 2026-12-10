@@ -14,7 +14,7 @@ MINIMUM_MINUTES = 4
 class Adherence:
     '''Indicates how far ahead or behind a vehicle is compared to its trip's schedule'''
     
-    value: int
+    value: int | float
     layover: bool
     
     status_class: str = field(init=False)
@@ -44,6 +44,18 @@ class Adherence:
         except AttributeError:
             return None
     
+    @classmethod
+    def average(cls, adherences):
+        if not adherences:
+            return None
+        if all(a.layover for a in adherences):
+            value = sum(a.value for a in adherences) / len(adherences)
+            return cls(value, True)
+        adherences = [a for a in adherences if not a.layover]
+        value = sum(a.value for a in adherences) / len(adherences)
+        return cls(value, False)
+        
+    
     def __post_init__(self):
         value = self.value
         layover = self.layover
@@ -62,29 +74,30 @@ class Adherence:
             self.status_class = 'on-time'
         
         if value > 0:
+            value_string = self.value_string()
             if layover:
                 if value == 1:
                     self.description = '1 minute until scheduled departure'
                 else:
-                    self.description = f'{value} minutes until scheduled departure'
+                    self.description = f'{value_string} minutes until scheduled departure'
             else:
                 if value == 1:
                     self.description = '1 minute ahead of schedule'
                 else:
-                    self.description = f'{value} minutes ahead of schedule'
+                    self.description = f'{value_string} minutes ahead of schedule'
         elif value < 0:
-            value = abs(value)
+            value_string = self.value_string(True)
             if value == 1:
                 self.description = '1 minute behind schedule'
             else:
-                self.description = f'{value} minutes behind schedule'
+                self.description = f'{value_string} minutes behind schedule'
         else:
             self.description = 'On schedule'
     
     def __str__(self):
         if self.value > 0:
-            return f'+{self.value}'
-        return str(self.value)
+            return f'+{self.value_string()}'
+        return self.value_string()
     
     def get_json(self):
         '''Returns a representation of this adherence in JSON-compatible format'''
@@ -94,6 +107,18 @@ class Adherence:
             'status_class': self.status_class,
             'description': self.description
         }
+    
+    def value_string(self, absolute: bool = False) -> str:
+        if absolute:
+            value = abs(self.value)
+        else:
+            value = self.value
+        if isinstance(value, float):
+            string = f'{value:.1f}'.removesuffix('.0')
+            if string == '-0':
+                string = '0'
+            return string
+        return str(value)
 
 def linear_interpolate(lat: float, lon: float, previous_stop: Stop, next_stop: Stop, time_difference: int):
     '''
