@@ -26,12 +26,18 @@
     "alstom-mk-v": {
         "manufacturer": "Alstom",
         "name": "MK V",
-        "type": "metro_train"
+        "type": "metro_train",
+        "length": 16.7,
+        "length_units": "metres",
+        "fuel": "Linear Induction Motor"
     },
     "bombardier-art-mk-ii": {
         "manufacturer": "Bombardier",
         "name": "ART MK II",
-        "type": "metro_train"
+        "type": "metro_train",
+        "length": 17.35,
+        "length_units": "metres",
+        "fuel": "Linear Induction Motor"
     },
     "bombardier-bilevel-cab": {
         "manufacturer": "Bombardier",
@@ -58,13 +64,17 @@
         "manufacturer": "Bombardier",
         "name": "ICTS MK I",
         "type": "metro_train",
-        "length": 41,
-        "length_units": "feet"
+        "length": 12.7,
+        "length_units": "metres",
+        "fuel": "Linear Induction Motor"
     },
     "bombardier-innovia-metro-300-mk-iii": {
         "manufacturer": "Bombardier",
         "name": "INNOVIA Metro 300 MK III",
-        "type": "metro_train"
+        "type": "metro_train",
+        "length": 16.7,
+        "length_units": "metres",
+        "fuel": "Linear Induction Motor"
     },
     "byd-k7m": {
         "manufacturer": "BYD",
@@ -329,7 +339,10 @@
     "hyundai-rotem-emu": {
         "manufacturer": "Hyundai Rotem",
         "name": "EMU",
-        "type": "metro_train"
+        "type": "metro_train",
+        "length": 20.5,
+        "length_units": "metres",
+        "fuel": "Electric Motor (Alternating Current)"
     },
     "hyundai-rotem-lrv": {
         "manufacturer": "Hyundai Rotem",
@@ -833,8 +846,9 @@
         "manufacturer": "UTDC",
         "name": "ICTS MK I",
         "type": "metro_train",
-        "length": 41,
-        "length_units": "feet"
+        "length": 12.7,
+        "length_units": "metres",
+        "fuel": "Linear Induction Motor"
     },
     "yarrows-shipbuilders-seabus": {
         "manufacturer": "Yarrows Shipbuilders Limited",

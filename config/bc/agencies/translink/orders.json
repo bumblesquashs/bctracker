@@ -810,7 +810,6 @@
         ]
     },
     {
-        "year": 2001,
         "model": "bombardier-art-mk-ii",
         "livery": "sweep",
         "amenities": {
@@ -818,7 +817,8 @@
             "cctv": false
         },
         "vehicles": [
-            { "low": 201, "high": 260 }
+            { "low": 201, "high": 210, "year": 2000 },
+            { "low": 211, "high": 260, "year": 2001 }
         ]
     },
     {
