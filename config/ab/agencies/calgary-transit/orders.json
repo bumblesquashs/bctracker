@@ -317,5 +317,111 @@
         "vehicles": [
             { "low": 8657, "high": 8749 }
         ]
+    },
+    {
+        "year": 1980,
+        "model": "siemens-duwag-u2",
+        "livery": "calgary-stripes",
+        "amenities": {
+            "air_conditioned": false
+        },
+        "vehicles": [
+            { "low": 2001, "high": 2027 }
+        ]
+    },
+    {
+        "year": 1982,
+        "model": "siemens-duwag-u2",
+        "livery": "calgary-stripes",
+        "amenities": {
+            "air_conditioned": false
+        },
+        "vehicles": [
+            { "low": 2028, "high": 2030 }
+        ]
+    },
+    {
+        "year": 1983,
+        "model": "siemens-duwag-u2",
+        "livery": "calgary-stripes",
+        "amenities": {
+            "air_conditioned": false
+        },
+        "vehicles": [
+            { "low": 2031, "high": 2083 }
+        ]
+    },
+    {
+        "year": 1980,
+        "model": "siemens-duwag-u2",
+        "livery": "calgary-stripes",
+        "amenities": {
+            "air_conditioned": false
+        },
+        "vehicles": [
+            { "id": 2090 }
+        ]
+    },
+    {
+        "year": 1988,
+        "model": "siemens-duwag-u2-ac",
+        "livery": "calgary-stripes",
+        "amenities": {
+            "air_conditioned": false
+        },
+        "vehicles": [
+            { "low": 2101, "high": 2102 }
+        ]
+    },
+    {
+        "year": 2001,
+        "model": "siemens-sd160",
+        "vehicles": [
+            { "low": 2201, "high": 2215 }
+        ]
+    },
+    {
+        "year": 2003,
+        "model": "siemens-sd160",
+        "vehicles": [
+            { "low": 2216, "high": 2232 }
+        ]
+    },
+    {
+        "year": 2006,
+        "model": "siemens-sd160",
+        "vehicles": [
+            { "low": 2233, "high": 2272 }
+        ]
+    },
+    {
+        "year": 2010,
+        "model": "siemens-sd160",
+        "vehicles": [
+            { "low": 2231, "high": 2338 }
+        ]
+    },
+    {
+        "model": "siemens-s200",
+        "vehicles": [
+            { "low": 2401, "high": 2402, "year": 2015 },
+            { "low": 2403, "high": 2415, "year": 2016 },
+            { "low": 2416, "high": 2436, "year": 2017 },
+            { "low": 2437, "high": 2463, "year": 2018 }
+        ]
+    },
+    {
+        "year": 2019,
+        "model": "siemens-s200",
+        "vehicles": [
+            { "low": 2464, "high": 2469 }
+        ]
+    },
+    {
+        "year": 2025,
+        "model": "siemens-s200",
+        "vehicles": [
+            { "low": 2470, "high": 2484 }
+        ]
     }
 ]

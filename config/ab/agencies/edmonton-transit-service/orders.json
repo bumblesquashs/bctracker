@@ -634,5 +634,75 @@
         "vehicles": [
             { "low": 8024, "high": 8025 }
         ]
+    },
+    {
+        "year": 1977,
+        "model": "seimens-duwag-u2",
+        "livery": null,
+        "amenities": {
+            "air_conditioned": false,
+            "cctv": false
+        },
+        "vehicles": [
+            { "low": 1001, "high": 1014 }
+        ]
+    },
+    {
+        "year": 1979,
+        "model": "seimens-duwag-u2",
+        "livery": null,
+        "amenities": {
+            "air_conditioned": false,
+            "cctv": false
+        },
+        "vehicles": [
+            { "low": 1015, "high": 1017 }
+        ]
+    },
+    {
+        "model": "seimens-duwag-u2",
+        "livery": null,
+        "amenities": {
+            "air_conditioned": false,
+            "cctv": false
+        },
+        "vehicles": [
+            { "low": 1018, "high": 1025, "year": 1982 },
+            { "low": 1026, "high": 1037, "year": 1983 }
+        ]
+    },
+    {
+        "model": "seimens-sd160",
+        "livery": null,
+        "vehicles": [
+            { "low": 1038, "high": 1055, "year": 2008 },
+            { "low": 1056, "high": 1074, "year": 2009 }
+        ]
+    },
+    {
+        "year": 2012,
+        "model": "seimens-sd160",
+        "livery": null,
+        "vehicles": [
+            { "low": 1075, "high": 1094 }
+        ]
+    },
+    {
+        "year": 2018,
+        "model": "bombardier-flexity-freedom",
+        "livery": null,
+        "prefix": "V",
+        "vehicles": [
+            { "low": 2001, "high": 2026 }
+        ]
+    },
+    {
+        "year": 2025,
+        "model": "hyundai-rotem-lrv",
+        "livery": null,
+        "prefix": "V",
+        "vehicles": [
+            { "low": 2027, "high": 2072 }
+        ]
     }
 ]
