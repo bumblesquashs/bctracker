@@ -691,7 +691,7 @@
         "year": 2018,
         "model": "bombardier-flexity-freedom",
         "livery": null,
-        "id_prefix": "V",
+        "prefix": "V",
         "vehicles": [
             { "low": 2001, "high": 2026 }
         ]
@@ -700,7 +700,7 @@
         "year": 2025,
         "model": "hyundai-rotem-lrv",
         "livery": null,
-        "id_prefix": "V",
+        "prefix": "V",
         "vehicles": [
             { "low": 2027, "high": 2072 }
         ]
