@@ -812,7 +812,7 @@
     {
         "year": 2001,
         "model": "bombardier-art-mk-ii",
-        "livery": "sweep-r-charcoal",
+        "livery": "sweep",
         "amenities": {
             "air_conditioned": false,
             "cctv": false
