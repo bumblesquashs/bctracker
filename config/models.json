@@ -405,6 +405,14 @@
         "length_units": "feet",
         "fuel": "Diesel/Electric Hybrid"
     },
+    "new-flyer-de40lfr": {
+        "manufacturer": "New Flyer",
+        "name": "DE40LFR",
+        "type": "conventional_bus",
+        "length": 40,
+        "length_units": "feet",
+        "fuel": "Diesel/Electric Hybrid"
+    },
     "new-flyer-de60lfr": {
         "manufacturer": "New Flyer",
         "name": "DE60LFR",
