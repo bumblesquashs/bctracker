@@ -320,7 +320,7 @@
     },
     {
         "year": 1980,
-        "model": "siemens-duwag-u2",
+        "model": "siemens-duewag-u2",
         "livery": "calgary-stripes",
         "amenities": {
             "air_conditioned": false
@@ -331,7 +331,7 @@
     },
     {
         "year": 1982,
-        "model": "siemens-duwag-u2",
+        "model": "siemens-duewag-u2",
         "livery": "calgary-stripes",
         "amenities": {
             "air_conditioned": false
@@ -342,7 +342,7 @@
     },
     {
         "year": 1983,
-        "model": "siemens-duwag-u2",
+        "model": "siemens-duewag-u2",
         "livery": "calgary-stripes",
         "amenities": {
             "air_conditioned": false
@@ -353,7 +353,7 @@
     },
     {
         "year": 1980,
-        "model": "siemens-duwag-u2",
+        "model": "siemens-duewag-u2",
         "livery": "calgary-stripes",
         "amenities": {
             "air_conditioned": false
@@ -364,7 +364,7 @@
     },
     {
         "year": 1988,
-        "model": "siemens-duwag-u2-ac",
+        "model": "siemens-duewag-u2-ac",
         "livery": "calgary-stripes",
         "amenities": {
             "air_conditioned": false

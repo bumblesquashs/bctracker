@@ -637,7 +637,7 @@
     },
     {
         "year": 1977,
-        "model": "seimens-duwag-u2",
+        "model": "siemens-duewag-u2",
         "livery": null,
         "amenities": {
             "air_conditioned": false,
@@ -649,7 +649,7 @@
     },
     {
         "year": 1979,
-        "model": "seimens-duwag-u2",
+        "model": "siemens-duewag-u2",
         "livery": null,
         "amenities": {
             "air_conditioned": false,
@@ -660,7 +660,7 @@
         ]
     },
     {
-        "model": "seimens-duwag-u2",
+        "model": "siemens-duewag-u2",
         "livery": null,
         "amenities": {
             "air_conditioned": false,
@@ -672,7 +672,7 @@
         ]
     },
     {
-        "model": "seimens-sd160",
+        "model": "siemens-sd160",
         "livery": null,
         "vehicles": [
             { "low": 1038, "high": 1055, "year": 2008 },
@@ -681,7 +681,7 @@
     },
     {
         "year": 2012,
-        "model": "seimens-sd160",
+        "model": "siemens-sd160",
         "livery": null,
         "vehicles": [
             { "low": 1075, "high": 1094 }
