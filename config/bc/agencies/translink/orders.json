@@ -758,5 +758,247 @@
         "vehicles": [
             { "id": "burrard-chinook", "name": "Burrard Chinook" }
         ]
+    },
+    {
+        "year": 1984,
+        "model": "utdc-icts-mk-i",
+        "livery": "sweep-r-charcoal",
+        "vehicle_name_length": 3,
+        "amenities": {
+            "air_conditioned": false,
+            "cctv": false
+        },
+        "vehicles": [
+            { "low": 1, "high": 56 }
+        ]
+    },
+    {
+        "year": 1985,
+        "model": "utdc-icts-mk-i",
+        "livery": "sweep-r-charcoal",
+        "vehicle_name_length": 3,
+        "amenities": {
+            "air_conditioned": false,
+            "cctv": false
+        },
+        "vehicles": [
+            { "low": 61, "high": 118 }
+        ]
+    },
+    {
+        "year": 1991,
+        "model": "utdc-icts-mk-i",
+        "livery": "red-blue-stripes",
+        "amenities": {
+            "air_conditioned": false,
+            "cctv": false
+        },
+        "vehicles": [
+            { "low": 121, "high": 136 }
+        ]
+    },
+    {
+        "year": 1995,
+        "model": "bombardier-icts-mk-i",
+        "livery": "sweep",
+        "amenities": {
+            "air_conditioned": false,
+            "cctv": false
+        },
+        "vehicles": [
+            { "low": 137, "high": 156 }
+        ]
+    },
+    {
+        "model": "bombardier-art-mk-ii",
+        "livery": "sweep",
+        "amenities": {
+            "air_conditioned": false,
+            "cctv": false
+        },
+        "vehicles": [
+            { "low": 201, "high": 210, "year": 2000 },
+            { "low": 211, "high": 260, "year": 2001 }
+        ]
+    },
+    {
+        "year": 2009,
+        "model": "bombardier-art-mk-ii",
+        "livery": "sweep-r-charcoal",
+        "amenities": {
+            "air_conditioned": false
+        },
+        "vehicles": [
+            { "low": 301, "high": 348 }
+        ]
+    },
+    {
+        "year": 2015,
+        "model": "bombardier-innovia-metro-300-mk-iii",
+        "livery": "sweep-r-charcoal",
+        "vehicles": [
+            { "low": 401, "high": 428 }
+        ]
+    },
+    {
+        "model": "bombardier-innovia-metro-300-mk-iii",
+        "livery": "sweep-r-charcoal",
+        "vehicles": [
+            { "low": 429, "high": 440, "year": 2018 },
+            { "low": 441, "high": 484, "year": 2019 }
+        ]
+    },
+    {
+        "model": "alstom-mk-v",
+        "livery": "blue-sweep-charcoal",
+        "vehicles": [
+            { "id": 6011, "year": 2023 },
+            { "low": 6022, "high": 6025, "year": 2023 },
+            { "id": 6031, "year": 2024 },
+            { "low": 6042, "high": 6045, "year": 2024 },
+            { "id": 6051, "year": 2024 },
+            { "low": 6062, "high": 6065, "year": 2024 },
+            { "id": 6071, "year": 2025 },
+            { "low": 6082, "high": 6085, "year": 2025 },
+            { "id": 6091, "year": 2025 },
+            { "low": 6102, "high": 6105, "year": 2025 },
+            { "id": 6111, "year": 2025 },
+            { "low": 6122, "high": 6125, "year": 2025 },
+            { "id": 6131, "year": 2025 },
+            { "low": 6142, "high": 6145, "year": 2025 },
+            { "id": 6151, "year": 2025 },
+            { "low": 6162, "high": 6165, "year": 2025 },
+            { "id": 6171, "year": 2025 },
+            { "low": 6182, "high": 6185, "year": 2025 },
+            { "id": 6191, "year": 2025 },
+            { "low": 6202, "high": 6205, "year": 2025 },
+            { "id": 6211, "year": 2025 },
+            { "low": 6222, "high": 6225, "year": 2025 },
+            { "id": 6231, "year": 2026 },
+            { "low": 6242, "high": 6245, "year": 2026 },
+            { "id": 6251, "year": 2026 },
+            { "low": 6262, "high": 6265, "year": 2026 },
+            { "id": 6271, "year": 2026 },
+            { "low": 6282, "high": 6285, "year": 2026 },
+            { "id": 6291, "year": 2026 },
+            { "low": 6302, "high": 6305, "year": 2026 },
+            { "id": 6311, "year": 2026 },
+            { "low": 6322, "high": 6325, "year": 2026 },
+            { "id": 6331, "year": 2026 },
+            { "low": 6342, "high": 6345, "year": 2026 },
+            { "id": 6351, "year": 2026 },
+            { "low": 6362, "high": 6365, "year": 2026 },
+            { "id": 6371, "year": 2026 },
+            { "low": 6382, "high": 6385, "year": 2026 },
+            { "id": 6391 },
+            { "low": 6402, "high": 6405 },
+            { "id": 6411 },
+            { "low": 6422, "high": 6425 },
+            { "id": 6431 },
+            { "low": 6442, "high": 6445 },
+            { "id": 6451 },
+            { "low": 6462, "high": 6465 },
+            { "id": 6471 },
+            { "low": 6482, "high": 6485 },
+            { "id": 6491 },
+            { "low": 6502, "high": 6505 },
+            { "id": 6511 },
+            { "low": 6522, "high": 6525 },
+            { "id": 6531 },
+            { "low": 6542, "high": 6545 },
+            { "id": 6551 },
+            { "low": 6562, "high": 6565 },
+            { "id": 6571 },
+            { "low": 6582, "high": 6585 },
+            { "id": 6591 },
+            { "low": 6602, "high": 6605 },
+            { "id": 6611 },
+            { "low": 6622, "high": 6625 },
+            { "id": 6631 },
+            { "low": 6642, "high": 6645 },
+            { "id": 6651 },
+            { "low": 6662, "high": 6665 },
+            { "id": 6671 },
+            { "low": 6682, "high": 6685 },
+            { "id": 6691 },
+            { "low": 6702, "high": 6705 },
+            { "id": 6711 },
+            { "low": 6722, "high": 6725 },
+            { "id": 6731 },
+            { "low": 6742, "high": 6745 },
+            { "id": 6751 },
+            { "low": 6762, "high": 6765 },
+            { "id": 6771 },
+            { "low": 6782, "high": 6785 },
+            { "id": 6791 },
+            { "low": 6802, "high": 6805 },
+            { "id": 6811 },
+            { "low": 6822, "high": 6825 }
+        ]
+    },
+    {
+        "year": 2008,
+        "model": "hyundai-rotem-emu",
+        "livery": null,
+        "id_prefix": "CL-",
+        "vehicles": [
+            { "low": 101, "high": 120 },
+            { "low": 201, "high": 220 }
+        ]
+    },
+    {
+        "year": 2019,
+        "model": "hyundai-rotem-emu",
+        "livery": null,
+        "id_prefix": "CL-",
+        "vehicles": [
+            { "low": 121, "high": 132 },
+            { "low": 221, "high": 232 }
+        ]
+    },
+    {
+        "year": 1995,
+        "model": "bombardier-bilevel-cab",
+        "livery": null,
+        "id_prefix": "WCE-",
+        "vehicles": [
+            { "low": 101, "high": 108 }
+        ]
+    },
+    {
+        "year": 2010,
+        "model": "bombardier-bilevel-cab",
+        "livery": null,
+        "id_prefix": "WCE-",
+        "vehicles": [
+            { "id": 109 }
+        ]
+    },
+    {
+        "year": 1995,
+        "model": "bombardier-bilevel-coach",
+        "livery": null,
+        "id_prefix": "WCE-",
+        "vehicles": [
+            { "low": 201, "high": 220 }
+        ]
+    },
+    {
+        "year": 2000,
+        "model": "bombardier-bilevel-coach",
+        "livery": null,
+        "id_prefix": "WCE-",
+        "vehicles": [
+            { "low": 301, "high": 309 }
+        ]
+    },
+    {
+        "year": 2010,
+        "model": "bombardier-bilevel-coach",
+        "livery": null,
+        "id_prefix": "WCE-",
+        "vehicles": [
+            { "low": 401, "high": 406 }
+        ]
     }
 ]
