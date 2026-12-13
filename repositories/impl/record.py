@@ -231,6 +231,40 @@ class RecordRepository:
         except IndexError:
             return 0
     
+    def find_since(self, context: Context, date: Date) -> list[Record]:
+        joins = {
+            'allocation': {
+                'allocation.allocation_id': 'record.allocation_id'
+            }
+        }
+        filters = {
+            'allocation.agency_id': context.agency_id,
+            'allocation.system_id': context.system_id,
+            'record.date': {
+                '>=': date.format_db()
+            }
+        }
+        return self.database.select(
+            table='record',
+            columns={
+                'allocation.agency_id': 'agency_id',
+                'allocation.vehicle_id': 'vehicle_id',
+                'allocation.system_id': 'system_id',
+                'record.record_id': 'id',
+                'record.allocation_id': 'allocation_id',
+                'record.date': 'date',
+                'record.block_id': 'block_id',
+                'record.route_numbers': 'route_numbers',
+                'record.start_time': 'start_time',
+                'record.end_time': 'end_time',
+                'record.first_seen': 'first_seen',
+                'record.last_seen': 'last_seen'
+            },
+            joins=joins,
+            filters=filters,
+            initializer=Record.from_db
+        )
+    
     def delete_stale_trip_records(self):
         '''Removes all old and unused trip records'''
         date = Date.today(settings.current.province.default_timezone) - timedelta(days=90)

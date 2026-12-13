@@ -80,7 +80,10 @@ class GTFSService:
         services.log.info(f'Loading GTFS data for {context}')
         
         context.system.services = {s.id: s for s in calendar_services}
-        context.system.sheets = combine_sheets(context, calendar_services)
+        if context.config.enable_sheets:
+            context.system.sheets = combine_sheets(context, calendar_services)
+        else:
+            context.system.sheets = [Sheet(context.system, calendar_services, feed_date_range)]
         
         stops = repositories.stop.find_all(context)
         context.system.stops = {s.id: s for s in stops}
@@ -117,7 +120,8 @@ class GTFSService:
             else:
                 remove(data_zip_path)
             context.system.gtfs_downloaded = False
-        with requests.get(context.config.format_gtfs_url(), stream=True) as r:
+        headers = {'User-Agent': 'BCTracker'}
+        with requests.get(context.config.format_gtfs_url(), headers=headers, stream=True) as r:
             with open(data_zip_path, 'wb') as f:
                 for chunk in r.iter_content(128):
                     f.write(chunk)

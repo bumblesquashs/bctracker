@@ -111,54 +111,56 @@
             </div>
         </div>
         
-        % related_trips = trip.related_trips
-        % if related_trips:
-            <div class="section">
-                <div class="header" onclick="toggleSection(this)">
-                    <h2>Related Trips</h2>
-                    % include('components/toggle')
-                </div>
-                <div class="content">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Trip</th>
-                                % if config.enable_blocks:
-                                    <th class="non-mobile">Block</th>
-                                % end
-                                <th>Service Days</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            % for related_trip in related_trips:
-                                % block = related_trip.block
+        % if config.enable_related_trips:
+            % related_trips = trip.related_trips
+            % if related_trips:
+                <div class="section">
+                    <div class="header" onclick="toggleSection(this)">
+                        <h2>Related Trips</h2>
+                        % include('components/toggle')
+                    </div>
+                    <div class="content">
+                        <table>
+                            <thead>
                                 <tr>
-                                    <td>
-                                        % include('components/trip', trip=related_trip)
-                                    </td>
+                                    <th>Trip</th>
                                     % if config.enable_blocks:
-                                        <td class="non-mobile">
-                                            % if block:
-                                                <a href="{{ block.url() }}">{{ block.id }}</a>
-                                            % else:
-                                                <div class="lighter-text">Unknown</div>
-                                            % end
-                                        </td>
+                                        <th class="non-mobile">Block</th>
                                     % end
-                                    <td>
-                                        <div class="column">
-                                            % for sheet in related_trip.sheets:
-                                                <div>{{ sheet }}</div>
-                                                <div class="smaller-font lighter-text">{{ sheet.schedule }}</div>
-                                            % end
-                                        </div>
-                                    </td>
+                                    <th>Service Days</th>
                                 </tr>
-                            % end
-                        </tbody>
-                    </table>
+                            </thead>
+                            <tbody>
+                                % for related_trip in related_trips:
+                                    % block = related_trip.block
+                                    <tr>
+                                        <td>
+                                            % include('components/trip', trip=related_trip)
+                                        </td>
+                                        % if config.enable_blocks:
+                                            <td class="non-mobile">
+                                                % if block:
+                                                    <a href="{{ block.url() }}">{{ block.id }}</a>
+                                                % else:
+                                                    <div class="lighter-text">Unknown</div>
+                                                % end
+                                            </td>
+                                        % end
+                                        <td>
+                                            <div class="column">
+                                                % for sheet in related_trip.sheets:
+                                                    <div>{{ sheet }}</div>
+                                                    <div class="smaller-font lighter-text">{{ sheet.schedule }}</div>
+                                                % end
+                                            </div>
+                                        </td>
+                                    </tr>
+                                % end
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
-            </div>
+            % end
         % end
     </div>
     
