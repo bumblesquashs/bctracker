@@ -17,6 +17,7 @@
         "default_model_category": "ferry",
         "default_route_colour": "FF3503",
         "enable_blocks": false,
+        "enable_force_gtfs": false,
         "enable_realtime_trips": false,
         "enable_related_trips": false,
         "enable_sheets": false,
