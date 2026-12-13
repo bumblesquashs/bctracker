@@ -124,6 +124,27 @@ table tr.table-button:hover {
     background-color: #00284C;
 }
 
+#calendar {
+    background-color: #002241;
+}
+
+#calendar-grid .day {
+    border-color: #002241;
+}
+
+#calendar-grid .day.selected {
+    border-color: #5CC3FF;
+}
+
+#calendar-grid .day.today {
+    border-bottom-color: #5CC3FF;
+}
+
+#calendar-grid .day.unavailable {
+    color: #FFFFFF;
+    background-color: #003769;
+}
+
 #content {
     background-color: #000E1A;
 }

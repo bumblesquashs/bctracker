@@ -32,42 +32,46 @@
             % end
         </div>
     % end
-    <div class="column gap-10">
-        % for (i, sheet) in enumerate(sheets):
-            % schedule = sheet.schedule
-            % dates = schedule.exceptions.union(sheet.modifications)
-            % if not schedule.is_special or dates:
-                <div class="sheet">
-                    % if not schedule.is_special:
-                        <div class="title">{{ schedule.date_range }}</div>
-                        % include('components/weekdays', path_suffix='' if i == 0 else str(i + 1))
-                    % end
-                    % if dates:
-                        <div class="dates">
-                            % for (year, month) in sorted({(d.year, d.month) for d in dates}):
-                                % month_dates = sorted({d for d in dates if d.month == month and d.year == year})
-                                <div class="month {{ 'title' if schedule.is_special else '' }}">
-                                    % if year == today.year:
-                                        <div class="name">{{ calendar.month_name[month] }}</div>
-                                    % else:
-                                        <div class="name">{{ calendar.month_name[month] }} {{ year }}</div>
-                                    % end
-                                    % for date in month_dates:
-                                        % status = sheet.get_date_status(date)
-                                        % if schedule_path:
-                                            <a class="date {{ status }}" href="{{ context.url(date_path, date, **schedule_path_args) }}">{{ date.day }}</a>
+    % if config.enable_sheets:
+        <div class="column gap-10">
+            % for (i, sheet) in enumerate(sheets):
+                % schedule = sheet.schedule
+                % dates = schedule.exceptions.union(sheet.modifications)
+                % if not schedule.is_special or dates:
+                    <div class="sheet">
+                        % if not schedule.is_special:
+                            <div class="title">{{ schedule.date_range }}</div>
+                            % include('components/weekdays', path_suffix='' if i == 0 else str(i + 1))
+                        % end
+                        % if dates:
+                            <div class="dates">
+                                % for (year, month) in sorted({(d.year, d.month) for d in dates}):
+                                    % month_dates = sorted({d for d in dates if d.month == month and d.year == year})
+                                    <div class="month {{ 'title' if schedule.is_special else '' }}">
+                                        % if year == today.year:
+                                            <div class="name">{{ calendar.month_name[month] }}</div>
                                         % else:
-                                            <span class="date {{ status }}">{{ date.day }}</span>
+                                            <div class="name">{{ calendar.month_name[month] }} {{ year }}</div>
                                         % end
-                                    % end
-                                </div>
-                            % end
-                        </div>
-                    % end
-                </div>
+                                        % for date in month_dates:
+                                            % status = sheet.get_date_status(date)
+                                            % if schedule_path:
+                                                <a class="date {{ status }}" href="{{ context.url(date_path, date, **schedule_path_args) }}">{{ date.day }}</a>
+                                            % else:
+                                                <span class="date {{ status }}">{{ date.day }}</span>
+                                            % end
+                                        % end
+                                    </div>
+                                % end
+                            </div>
+                        % end
+                    </div>
+                % end
             % end
-        % end
-    </div>
+        </div>
+    % else:
+        % include('components/calendar', sheet=sheets[0])
+    % end
     % if schedule_path and show_help_text:
         <div class="footer">
             Click on a weekday or date to jump to the schedule for that day

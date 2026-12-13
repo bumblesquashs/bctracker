@@ -24,7 +24,7 @@ import services
 import settings
 
 # Increase the version to force CSS reload
-VERSION = 77
+VERSION = 78
 
 random = Random()
 
@@ -918,6 +918,8 @@ class Server(Bottle):
         )
     
     def route_schedule(self, context: Context, route_number: str):
+        if not context.config.enable_sheets:
+            return self.route_schedule_date(context, route_number, context.today.format_db())
         route_number=route_number.replace('-and-', '/')
         if not context.system:
             routes = repositories.route.find_all(context, route_number=route_number)
@@ -1513,6 +1515,8 @@ class Server(Bottle):
         )
     
     def stop_schedule(self, context: Context, stop_number: str):
+        if not context.config.enable_sheets:
+            return self.stop_schedule_date(context, stop_number, context.today.format_db())
         if not context.system:
             stops = repositories.stop.find_all(context, stop_number=stop_number)
             if stops:

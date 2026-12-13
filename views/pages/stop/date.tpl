@@ -22,22 +22,24 @@
             </div>
             <div class="content">
                 <div class="info-box">
-                    <div class="row section align-center">
-                        % previous_date = date.previous()
-                        % next_date = date.next()
-                        <a class="icon button" href="{{ stop.url('schedule', previous_date, routes=routes_query) }}">
-                            % include('components/svg', name='paging/left')
-                        </a>
-                        <div class="centred">
-                            <h3>{{ date.format_long() }}</h3>
-                            <a href="{{ stop.url('schedule', routes=routes_query) }}">Return to week view</a>
+                    % if config.enable_sheets:
+                        <div class="row section align-center">
+                            % previous_date = date.previous()
+                            % next_date = date.next()
+                            <a class="icon button" href="{{ stop.url('schedule', previous_date, routes=routes_query) }}">
+                                % include('components/svg', name='paging/left')
+                            </a>
+                            <div class="centred">
+                                <h3>{{ date.format_long() }}</h3>
+                                <a href="{{ stop.url('schedule', routes=routes_query) }}">Return to week view</a>
+                            </div>
+                            <a class="icon button" href="{{ stop.url('schedule', next_date, routes=routes_query) }}">
+                                % include('components/svg', name='paging/right')
+                            </a>
                         </div>
-                        <a class="icon button" href="{{ stop.url('schedule', next_date, routes=routes_query) }}">
-                            % include('components/svg', name='paging/right')
-                        </a>
-                    </div>
+                    % end
                     <div class="section">
-                        % include('components/sheet_list', sheets=stop.sheets, schedule_path=f'stops/{stop.url_id}/schedule', schedule_path_args={'routes': routes_query})
+                        % include('components/sheet_list', sheets=stop.sheets, schedule_path=f'stops/{stop.url_id}/schedule', schedule_path_args={'routes': routes_query}, selected_date=date)
                     </div>
                     <div class="section">
                         <div class="options-container">

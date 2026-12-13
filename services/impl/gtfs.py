@@ -80,7 +80,10 @@ class GTFSService:
         services.log.info(f'Loading GTFS data for {context}')
         
         context.system.services = {s.id: s for s in calendar_services}
-        context.system.sheets = combine_sheets(context, calendar_services)
+        if context.config.enable_sheets:
+            context.system.sheets = combine_sheets(context, calendar_services)
+        else:
+            context.system.sheets = [Sheet(context.system, calendar_services, feed_date_range)]
         
         stops = repositories.stop.find_all(context)
         context.system.stops = {s.id: s for s in stops}
