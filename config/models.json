@@ -28,16 +28,14 @@
         "name": "MK V",
         "type": "metro_train",
         "length": 16.7,
-        "length_units": "metres",
-        "fuel": "Linear Induction Motor"
+        "length_units": "metres"
     },
     "bombardier-art-mk-ii": {
         "manufacturer": "Bombardier",
         "name": "ART MK II",
         "type": "metro_train",
         "length": 17.35,
-        "length_units": "metres",
-        "fuel": "Linear Induction Motor"
+        "length_units": "metres"
     },
     "bombardier-bilevel-cab": {
         "manufacturer": "Bombardier",
@@ -65,16 +63,14 @@
         "name": "ICTS MK I",
         "type": "metro_train",
         "length": 12.7,
-        "length_units": "metres",
-        "fuel": "Linear Induction Motor"
+        "length_units": "metres"
     },
     "bombardier-innovia-metro-300-mk-iii": {
         "manufacturer": "Bombardier",
         "name": "INNOVIA Metro 300 MK III",
         "type": "metro_train",
         "length": 16.7,
-        "length_units": "metres",
-        "fuel": "Linear Induction Motor"
+        "length_units": "metres"
     },
     "byd-k7m": {
         "manufacturer": "BYD",
@@ -341,8 +337,7 @@
         "name": "EMU",
         "type": "metro_train",
         "length": 20.5,
-        "length_units": "metres",
-        "fuel": "Electric Motor (Alternating Current)"
+        "length_units": "metres"
     },
     "hyundai-rotem-lrv": {
         "manufacturer": "Hyundai Rotem",
@@ -733,30 +728,26 @@
         "name": "U2",
         "type": "light_rail_train",
         "length": 75.5,
-        "length_units": "feet",
-        "fuel": "Electric Overhead (Direct Current)"
+        "length_units": "feet"
     },
     "siemens-duewag-u2-ac": {
         "manufacturer": "Siemens/DüWag",
         "name": "U2-AC",
         "type": "light_rail_train",
         "length": 75.5,
-        "length_units": "feet",
-        "fuel": "Electric Overhead (Alternating Current)"
+        "length_units": "feet"
     },
     "siemens-sd160": {
         "manufacturer": "Siemens",
         "name": "SD160",
         "type": "light_rail_train",
         "length": 81.4,
-        "length_units": "feet",
-        "fuel": "Electric Overhead (Alternating Current)"
+        "length_units": "feet"
     },
     "siemens-s200": {
         "manufacturer": "Siemens",
         "name": "S200",
-        "type": "light_rail_train",
-        "fuel": "Electric Overhead (Alternating Current)"
+        "type": "light_rail_train"
     },
     "solaris-trollino-12": {
         "manufacturer": "Solaris",
@@ -847,8 +838,7 @@
         "name": "ICTS MK I",
         "type": "metro_train",
         "length": 12.7,
-        "length_units": "metres",
-        "fuel": "Linear Induction Motor"
+        "length_units": "metres"
     },
     "yarrows-shipbuilders-seabus": {
         "manufacturer": "Yarrows Shipbuilders Limited",
