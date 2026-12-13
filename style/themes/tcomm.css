@@ -116,6 +116,32 @@ table tr.table-button:hover {
     background-image: linear-gradient(#F6F6F6, #E0E0E0);
 }
 
+#calendar {
+    background-color: #DFDFDF;
+    background-image: linear-gradient(#F6F6F6, #E0E0E0);
+}
+
+#calendar a {
+    text-shadow: none;
+}
+
+#calendar-grid .day {
+    border-color: #DFDFDF;
+}
+
+#calendar-grid .day.selected {
+    border-color: #000000;
+}
+
+#calendar-grid .day.today {
+    border-bottom-color: #000000;
+}
+
+#calendar-grid .day.unavailable {
+    color: #000000;
+    background-color: #CBCBCB;
+}
+
 #content {
     background-color: #FFFFFF;
 }

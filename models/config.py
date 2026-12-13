@@ -20,7 +20,9 @@ class Config:
     enable_force_gtfs: bool = True
     enable_blocks: bool = True
     enable_realtime_trips: bool = True
+    enable_related_trips: bool = True
     enable_route_variants: bool = True
+    enable_sheets: bool = True
     enable_stacked_headsigns: bool = False
     enabled: bool = True
     force_gtfs_enabled: bool = False

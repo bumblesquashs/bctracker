@@ -12,11 +12,19 @@
         }
     },
     "config": {
+        "accurate_seconds": false,
         "ais_colour": "FF3503",
         "default_model_category": "ferry",
+        "default_route_colour": "FF3503",
+        "enable_blocks": false,
         "enable_realtime_trips": false,
-        "enabled": false,
+        "enable_related_trips": false,
+        "enable_sheets": false,
+        "gtfs_url": "https://hullo.com/gtfs/gtfs-hullo.zip",
+        "prefer_route_id": true,
+        "prefer_stop_id": true,
         "realtime_ais": true,
-        "show_occupancy": false
+        "show_occupancy": false,
+        "show_stop_number": false
     }
 }
