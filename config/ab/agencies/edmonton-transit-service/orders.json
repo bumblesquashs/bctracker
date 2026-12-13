@@ -402,6 +402,14 @@
         ]
     },
     {
+        "year": 2017,
+        "model": "new-flyer-xd40",
+        "prefix": "B",
+        "vehicles": [
+            { "low": 6950, "high": 6952 }
+        ]
+    },
+    {
         "model": "ford-arboc-e450-sof-27",
         "prefix": "F",
         "livery": "fort-saskatchewan",
@@ -437,19 +445,6 @@
         },
         "vehicles": [
             { "id": 6934 }
-        ]
-    },
-    {
-        "year": 2017,
-        "model": "new-flyer-xd40",
-        "prefix": "P",
-        "livery": "spruce-grove",
-        "amenities": {
-            "air_conditioned": false,
-            "cctv": false
-        },
-        "vehicles": [
-            { "low": 6950, "high": 6952 }
         ]
     },
     {

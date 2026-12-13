@@ -501,6 +501,14 @@
         "length_units": "feet",
         "fuel": "Battery Electric"
     },
+    "new-flyer-xhe40": {
+        "manufacturer": "New Flyer",
+        "name": "XHE40",
+        "type": "conventional_bus",
+        "length": 40,
+        "length_units": "feet",
+        "fuel": "Hydrogen Fuel Cell"
+    },
     "new-flyer-xn40": {
         "manufacturer": "New Flyer",
         "name": "XN40",
