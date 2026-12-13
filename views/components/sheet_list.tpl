@@ -74,7 +74,11 @@
     % end
     % if schedule_path and show_help_text:
         <div class="footer">
-            Click on a weekday or date to jump to the schedule for that day
+            % if config.enable_sheets:
+                Click on a weekday or date to jump to the schedule for that day
+            % else:
+                Click on a date to jump to the schedule for that day
+            % end
         </div>
     % end
 </div>
