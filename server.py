@@ -60,9 +60,6 @@ class Server(Bottle):
         self.add('/fleet/<vehicle_id>', self.fleet_overview)
         self.add('/fleet/<vehicle_id>/map', self.fleet_map)
         self.add('/fleet/<vehicle_id>/history', self.fleet_history)
-        self.add('/bus/<vehicle_id>', self.bus_overview)
-        self.add('/bus/<vehicle_id>/map', self.bus_map)
-        self.add('/bus/<vehicle_id>/history', self.bus_history)
         self.add('/history', self.history_last_seen)
         self.add('/history/first-seen', self.history_first_seen)
         self.add('/history/transfers', self.history_transfers)
@@ -90,7 +87,6 @@ class Server(Bottle):
         self.add('/about', self.about)
         self.add('/nearby', self.nearby)
         self.add('/health', self.health)
-        self.add('/themes', self.themes)
         self.add('/personalize', self.personalize)
         self.add('/favourites', self.favourites)
         self.add('/systems', self.systems)
@@ -113,6 +109,15 @@ class Server(Bottle):
         self.add('/api/admin/reset-cache/<reset_system_id>', self.api_admin_reset_cache, method='POST', add_context=False, require_admin=True, validate=False)
         self.add('/api/admin/reload-gtfs/<reload_system_id>', self.api_admin_reload_gtfs, method='POST', add_context=False, require_admin=True, validate=False)
         self.add('/api/admin/reload-realtime/<reload_system_id>', self.api_admin_reload_realtime, method='POST', add_context=False, require_admin=True, validate=False)
+        
+        # Deprecated
+        self.add('/bus/<vehicle_id>', self.bus_overview)
+        self.add('/bus/<vehicle_id>/map', self.bus_map)
+        self.add('/bus/<vehicle_id>/history', self.bus_history)
+        self.add('/bus/<agency_id>/<vehicle_id>', self.agency_bus_overview)
+        self.add('/bus/<agency_id>/<vehicle_id>/map', self.agency_bus_map)
+        self.add('/bus/<agency_id>/<vehicle_id>/history', self.agency_bus_history)
+        self.add('/themes', self.themes)
         
         # Errors
         self.error(403)(self.error_403)
@@ -687,21 +692,6 @@ class Server(Bottle):
             items_per_page=items_per_page,
             total_items=total_items
         )
-    
-    def bus_overview(self, context: Context, vehicle_id: str):
-        if not context.agency and settings.current.province == Province.BC:
-            context.agency = repositories.agency.find('bc-transit')
-        redirect(context.url('fleet', vehicle_id))
-    
-    def bus_map(self, context: Context, vehicle_id: str):
-        if not context.agency and settings.current.province == Province.BC:
-            context.agency = repositories.agency.find('bc-transit')
-        redirect(context.url('fleet', vehicle_id, 'map'))
-    
-    def bus_history(self, context: Context, vehicle_id: str):
-        if not context.agency and settings.current.province == Province.BC:
-            context.agency = repositories.agency.find('bc-transit')
-        redirect(context.url('fleet', vehicle_id, 'history'))
     
     def history_last_seen(self, context: Context):
         show_transfers = self.query_cookie('show_transfers', 'true') == 'true'
@@ -1709,9 +1699,6 @@ class Server(Bottle):
             data_by_system=data_by_system,
         )
     
-    def themes(self, context: Context):
-        redirect(context.url('personalize'))
-    
     def personalize(self, context: Context):
         themes = repositories.theme.find_all()
         return self.page(
@@ -2015,6 +2002,43 @@ class Server(Bottle):
         except Exception as e:
             services.log.error(f'Error loading realtime data for {context}: {e}')
             return str(e)
+    
+    # =============================================================
+    # Deprecated
+    # =============================================================
+    
+    def bus_overview(self, context: Context, vehicle_id: str):
+        if not context.agency and settings.current.province == Province.BC:
+            context.agency = repositories.agency.find('bc-transit')
+        redirect(context.url('fleet', vehicle_id))
+    
+    def bus_map(self, context: Context, vehicle_id: str):
+        if not context.agency and settings.current.province == Province.BC:
+            context.agency = repositories.agency.find('bc-transit')
+        redirect(context.url('fleet', vehicle_id, 'map'))
+    
+    def bus_history(self, context: Context, vehicle_id: str):
+        if not context.agency and settings.current.province == Province.BC:
+            context.agency = repositories.agency.find('bc-transit')
+        redirect(context.url('fleet', vehicle_id, 'history'))
+    
+    def agency_bus_overview(self, context: Context, agency_id: str, vehicle_id: str):
+        if not context.agency_id:
+            context = Context.find(agency_id=agency_id)
+        redirect(context.url('fleet', vehicle_id))
+    
+    def agency_bus_map(self, context: Context, agency_id: str, vehicle_id: str):
+        if not context.agency_id:
+            context = Context.find(agency_id=agency_id)
+        redirect(context.url('fleet', vehicle_id, 'map'))
+    
+    def agency_bus_history(self, context: Context, agency_id: str, vehicle_id: str):
+        if not context.agency_id:
+            context = Context.find(agency_id=agency_id)
+        redirect(context.url('fleet', vehicle_id, 'history'))
+    
+    def themes(self, context: Context):
+        redirect(context.url('personalize'))
     
     # =============================================================
     # Errors
