@@ -24,16 +24,18 @@
     {
         "year": 2002,
         "model": "dennis-dart-slf-35",
+        "livery": "red-blue-stripes",
         "amenities": {
             "cctv": false
         },
         "vehicles": [
-            { "low": 221, "high": 228, "livery": "red-blue-stripes" },
-            { "low": 229, "high": 230 },
-            { "low": 231, "high": 233, "livery": "red-blue-stripes" },
-            { "id": 234 },
-            { "low": 235, "high": 237, "livery": "red-blue-stripes" }
-        ]
+            { "low": 221, "high": 237 }
+        ],
+        "overrides": {
+            "229": { "livery": "green-blue-stripes" },
+            "230": { "livery": "green-blue-stripes" },
+            "234": { "livery": "green-blue-stripes" }
+        }
     },
     {
         "year": 2009,
@@ -577,52 +579,54 @@
         "year": 1994,
         "model": "new-flyer-d40lf",
         "version": 1,
+        "livery": "red-blue-stripes",
         "amenities": {
             "air_conditioned": false,
             "cctv": false
         },
         "vehicles": [
-            { "low": 8034, "high": 8047, "livery": "red-blue-stripes" },
-            { "id": 8048 }
-        ]
+            { "low": 8034, "high": 8048 }
+        ],
+        "overrides": {
+            "8048-1": { "livery": "green-blue-stripes" }
+        }
     },
     {
         "year": 1995,
         "model": "new-flyer-d40lf",
         "version": 1,
+        "livery": "red-blue-stripes",
         "amenities": {
             "cctv": false
         },
         "vehicles": [
-            { "low": 8049, "high": 8063, "livery": "red-blue-stripes","amenities": { "air_conditioned": false } },
-            { "id": 8064, "amenities": { "air_conditioned": false } },
-            { "id": 8065, "livery": "red-blue-stripes", "amenities": { "air_conditioned": false } },
-            { "low": 8066, "high": 8071, "livery": "red-blue-stripes" },
-            { "id": 8072 },
-            { "low": 8073, "high": 8077, "livery": "red-blue-stripes" },
-            { "id": 8078 },
-            { "low": 8079, "high": 8091, "livery": "red-blue-stripes" },
-            { "id": 8092 },
-            { "low": 8093, "high": 8094, "livery": "red-blue-stripes" }
-        ]
+            { "low": 8049, "high": 8065, "amenities": { "air_conditioned": false } },
+            { "low": 8066, "high": 8094 }
+        ],
+        "overrides": {
+            "8064-1": { "livery": "green-blue-stripes" },
+            "8072-1": { "livery": "green-blue-stripes" },
+            "8078-1": { "livery": "green-blue-stripes" },
+            "8092-1": { "livery": "green-blue-stripes" }
+        }
     },
     {
         "year": 1996,
         "model": "new-flyer-d40lf",
         "version": 1,
+        "livery": "red-blue-stripes",
         "amenities": {
             "air_conditioned": false,
             "cctv": false
         },
         "vehicles": [
-            { "low": 8095, "high": 8099, "livery": "red-blue-stripes" },
-            { "id": 8100 },
-            { "low": 8101, "high": 8102, "livery": "red-blue-stripes" },
-            { "id": 8103 },
-            { "low": 8104, "high": 8113, "livery": "red-blue-stripes" },
-            { "id": 8114 },
-            { "low": 8115, "high": 8117, "livery": "red-blue-stripes" }
-        ]
+            { "low": 8095, "high": 8117 }
+        ],
+        "overrides": {
+            "8100-1": { "livery": "green-blue-stripes" },
+            "8103-1": { "livery": "green-blue-stripes" },
+            "8114-1": { "livery": "green-blue-stripes" }
+        }
     },
     {
         "year": 2000,
@@ -631,9 +635,11 @@
             "cctv": false
         },
         "vehicles": [
-            { "id": 9001, "livery": "red-blue-stripes" },
-            { "low": 9002, "high": 9010 }
-        ]
+            { "low": 9001, "high": 9010 }
+        ],
+        "overrides": {
+            "9001": { "livery": "red-blue-stripes" }
+        }
     },
     {
         "year": 2002,
@@ -663,14 +669,16 @@
     {
         "year": 2001,
         "model": "dennis-dart-slf-35",
+        "livery": "red-blue-stripes",
         "amenities": {
             "cctv": false
         },
         "vehicles": [
-            { "low": 9081, "high": 9083, "livery": "red-blue-stripes" },
-            { "id": 9084 },
-            { "id": 9085, "livery": "red-blue-stripes" }
-        ]
+            { "low": 9081, "high": 9085 }
+        ],
+        "overrides": {
+            "9084": { "livery": "green-blue-stripes" }
+        }
     },
     {
         "year": 2016,
@@ -696,10 +704,13 @@
             "cctv": false
         },
         "vehicles": [
-            { "id": 9101 },
-            { "low": 9102, "high": 9104, "livery": "red-blue-stripes" },
-            { "low": 9105, "high": 9106 }
-        ]
+            { "low": 9101, "high": 9106 }
+        ],
+        "overrides": {
+            "9102": { "livery": "red-blue-stripes" },
+            "9103": { "livery": "red-blue-stripes" },
+            "9104": { "livery": "red-blue-stripes" }
+        }
     },
     {
         "year": 2006,
@@ -826,17 +837,20 @@
     {
         "year": 1996,
         "model": "new-flyer-d40lf",
+        "livery": "red-blue-stripes",
         "amenities": {
             "cctv": false
         },
         "vehicles": [
-            { "low": 9701, "high": 9723, "livery": "red-blue-stripes" },
-            { "id": 9724 },
-            { "low": 9725, "high": 9749, "livery": "red-blue-stripes" }
-        ]
+            { "low": 9701, "high": 9749 }
+        ],
+        "overrides": {
+            "9724": { "livery": "green-blue-stripes" }
+        }
     },
     {
         "model": "new-flyer-d40lf",
+        "old_agency_id": "translink",
         "amenities": {
             "air_conditioned": false,
             "cctv": false
@@ -844,7 +858,20 @@
         "vehicles": [
             { "low": 9750, "high": 9751, "year": 1995 },
             { "low": 9752, "high": 9760, "year": 1996 }
-        ]
+        ],
+        "overrides": {
+            "9750": { "old_id": 7104 },
+            "9751": { "old_id": 7108 },
+            "9752": { "old_id": 7161 },
+            "9753": { "old_id": 7183 },
+            "9754": { "old_id": 7228 },
+            "9755": { "old_id": 7240 },
+            "9756": { "old_id": 7129 },
+            "9757": { "old_id": 7133 },
+            "9758": { "old_id": 7138 },
+            "9759": { "old_id": 7162 },
+            "9760": { "old_id": 7230 }
+        }
     },
     {
         "year": 1998,
@@ -854,28 +881,36 @@
         },
         "vehicles": [
             { "low": 9815, "high": 9828, "amenities": { "air_conditioned": false } },
-            { "low": 9831, "high": 9854 },
-            { "id": 9855, "livery": "red-blue-stripes" },
-            { "id": 9856 },
+            { "low": 9831, "high": 9856 },
             { "low": 9861, "high": 9878 },
             { "low": 9881, "high": 9891, "amenities": { "air_conditioned": false } }
-        ]
+        ],
+        "overrides": {
+            "9855": { "livery": "red-blue-stripes" }
+        }
     },
     {
         "year": 1999,
         "model": "dennis-dart-slf-30",
+        "livery": "red-blue-stripes",
         "amenities": {
             "cctv": false
         },
         "vehicles": [
-            { "low": 9901, "high": 990, "livery": "red-blue-stripes" },
-            { "low": 9905, "high": 9909 },
-            { "low": 9910, "high": 9928, "livery": "red-blue-stripes" },
-            { "id": 9929 },
-            { "low": 9930, "high": 9943, "livery": "red-blue-stripes" },
-            { "low": 9944, "high": 9947 },
-            { "low": 9948, "high": 9951, "livery": "red-blue-stripes" }
-        ]
+            { "low": 9901, "high": 9951 }
+        ],
+        "overrides": {
+            "9905": { "livery": "green-blue-stripes" },
+            "9906": { "livery": "green-blue-stripes" },
+            "9907": { "livery": "green-blue-stripes" },
+            "9908": { "livery": "green-blue-stripes" },
+            "9909": { "livery": "green-blue-stripes" },
+            "9929": { "livery": "green-blue-stripes" },
+            "9944": { "livery": "green-blue-stripes" },
+            "9945": { "livery": "green-blue-stripes" },
+            "9946": { "livery": "green-blue-stripes" },
+            "9947": { "livery": "green-blue-stripes" }
+        }
     },
     {
         "visible": false,

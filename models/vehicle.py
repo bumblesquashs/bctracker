@@ -8,9 +8,11 @@ if TYPE_CHECKING:
 from dataclasses import dataclass, field
 
 from models.amenity import Amenity
+from models.context import Context
 from models.model import Model, ModelCategory
 
 import helpers
+import repositories
 
 @dataclass(slots=True)
 class Vehicle:
@@ -30,6 +32,10 @@ class Vehicle:
     fuel: str | None = None
     capacity: dict[str, str] = field(default_factory=dict)
     amenities: list[Amenity] = field(default_factory=list)
+    old_id: str | None = None
+    old_agency_id: str | None = None
+    new_id: str | None = None
+    new_agency_id: str | None = None
     
     key: tuple = field(init=False)
     
@@ -92,3 +98,21 @@ class Vehicle:
     def find_decoration(self):
         '''Returns the decoration for this vehicle, if one exists'''
         return self.agency.get_decoration(self.id)
+    
+    def find_old(self) -> Vehicle | None:
+        if self.old_id:
+            if self.old_agency_id:
+                context = Context.find(agency_id=self.old_agency_id)
+            else:
+                context = self.agency.context
+            return repositories.order.find_vehicle(context, self.old_id)
+        return None
+    
+    def find_new(self) -> Vehicle | None:
+        if self.new_id:
+            if self.new_agency_id:
+                context = Context.find(agency_id=self.new_agency_id)
+            else:
+                context = self.agency.context
+            return repositories.order.find_vehicle(context, self.new_id)
+        return None

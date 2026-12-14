@@ -318,10 +318,11 @@
             "cctv": false
         },
         "vehicles": [
-            { "low": 878, "high": 880 },
-            { "id": 881, "livery": "st-albert-green" },
-            { "low": 882, "high": 886 }
-        ]
+            { "low": 878, "high": 886 }
+        ],
+        "overrides": {
+            "881": { "livery": "st-albert-green" }
+        }
     },
     {
         "year": 2014,

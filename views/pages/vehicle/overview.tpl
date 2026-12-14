@@ -17,11 +17,7 @@
             <span>{{ model.type.category }}</span>
         % end
         % include('components/vehicle', enable_link=False)
-        % if allocation and allocation.inactive_status_class:
-            % include('components/status', icon='calendar', status_class=allocation.inactive_status_class, tooltip=f'Last tracked {allocation.last_date.format_since()}')
-        % elif not allocation:
-            % include('components/status', icon='not-tracked', status_class='not-tracked', tooltip='Never tracked')
-        % end
+        % include('components/vehicle_status')
         % include('components/favourite')
     </h1>
     % year_model = vehicle.year_model
@@ -231,6 +227,34 @@
                         <div class="section">
                             % include('components/order_details')
                         </div>
+                        % new_vehicle = vehicle.find_new()
+                        % if new_vehicle:
+                            <div class="row section">
+                                <div class="name">Renumbered To</div>
+                                <div class="value">
+                                    <div class="row gap-5">
+                                        % if new_vehicle.agency != vehicle.agency:
+                                            % include('components/agency_logo', agency=new_vehicle.agency)
+                                        % end
+                                        % include('components/vehicle', vehicle=new_vehicle)
+                                    </div>
+                                </div>
+                            </div>
+                        % end
+                        % old_vehicle = vehicle.find_old()
+                        % if old_vehicle:
+                            <div class="row section">
+                                <div class="name">Renumbered From</div>
+                                <div class="value">
+                                    <div class="row gap-5">
+                                        % if old_vehicle.agency != vehicle.agency:
+                                            % include('components/agency_logo', agency=old_vehicle.agency)
+                                        % end
+                                        % include('components/vehicle', vehicle=old_vehicle)
+                                    </div>
+                                </div>
+                            </div>
+                        % end
                         % if model:
                             <div class="row section">
                                 <div class="name">Vehicle Type</div>
