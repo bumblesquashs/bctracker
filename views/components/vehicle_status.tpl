@@ -1,7 +1,7 @@
 
 % new_vehicle = vehicle.find_new()
 
-% if new_vehicle:
+% if new_vehicle and new_vehicle.agency.config.enabled:
     % if new_vehicle.agency == vehicle.agency:
         % include('components/status', icon='number', status_class='renumbered', tooltip=f'Renumbered to {new_vehicle}')
     % else:

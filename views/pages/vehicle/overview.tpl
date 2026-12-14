@@ -228,7 +228,7 @@
                             % include('components/order_details')
                         </div>
                         % new_vehicle = vehicle.find_new()
-                        % if new_vehicle:
+                        % if new_vehicle and new_vehicle.agency.config.enabled:
                             <div class="row section">
                                 <div class="name">Renumbered To</div>
                                 <div class="value">
@@ -242,7 +242,7 @@
                             </div>
                         % end
                         % old_vehicle = vehicle.find_old()
-                        % if old_vehicle:
+                        % if old_vehicle and old_vehicle.agency.config.enabled:
                             <div class="row section">
                                 <div class="name">Renumbered From</div>
                                 <div class="value">
