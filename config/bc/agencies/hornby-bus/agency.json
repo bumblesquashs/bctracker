@@ -4,6 +4,7 @@
     "default_system": "hornby-island",
     "config": {
         "default_model_category": "bus",
+        "enable_force_gtfs": false,
         "gtfs_url": "https://github.com/colinjstepney/Stepney-Transit-Consulting/raw/refs/heads/main/HORNBY_feed/feed-hornby.zip",
         "prefer_route_id": true,
         "prefer_stop_id": true,
