@@ -60,7 +60,7 @@ class CronService:
                             trigger = DownloadTrigger.WEEKLY
                         else:
                             trigger = DownloadTrigger.NEAR_END_DATE
-                        services.gtfs.load(context, trigger, system.enable_force_gtfs)
+                        services.gtfs.load(context, trigger, context.config.enable_force_gtfs)
                 except Exception as e:
                     services.log.error(f'Error loading GTFS data for {context}: {e}')
         if self.running:
