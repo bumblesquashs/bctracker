@@ -422,6 +422,40 @@
         ]
     },
     {
+        "year": 2014,
+        "model": "new-flyer-xd40-suburban",
+        "prefix": "L11-",
+        "livery": null,
+        "vehicles": [
+            { "low": 100, "high": 103 }
+        ]
+    },
+    {
+        "year": 2014,
+        "model": "chevrolet-arboc-4500-som26d",
+        "prefix": "L11-",
+        "livery": null,
+        "vehicles": [
+            { "low": 200, "high": 204 }
+        ]
+    },
+    {
+        "model": "mercedes-benz-sprinter-minibus",
+        "prefix": "L",
+        "livery": null,
+        "vehicles": [
+            { "id": 5315 }
+        ]
+    },
+    {
+        "model": "chevrolet-arboc-4500-som26d",
+        "prefix": "L",
+        "livery": null,
+        "vehicles": [
+            { "low": 7886, "high": 7888 }
+        ]
+    },
+    {
         "year": 2019,
         "model": "chevrolet-arboc-4500-sof-27",
         "prefix": "P",

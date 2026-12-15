@@ -158,6 +158,14 @@
         "length_units": "feet",
         "fuel": "Diesel"
     },
+    "chevroley-arboc-4500-som26d": {
+        "manufacturer": "Chevrolet/ARBOC",
+        "name": "4500/SOM26D",
+        "type": "shuttle_bus",
+        "length": 26,
+        "length_units": "feet",
+        "fuel": "Diesel"
+    },
     "chevrolet-arboc-4500-som28d": {
         "manufacturer": "Chevrolet/ARBOC",
         "name": "4500/SOM28D",
@@ -533,6 +541,14 @@
     "new-flyer-xd40": {
         "manufacturer": "New Flyer",
         "name": "XD40",
+        "type": "conventional_bus",
+        "length": 40,
+        "length_units": "feet",
+        "fuel": "Diesel"
+    },
+    "new-flyer-xd40-suburban": {
+        "manufacturer": "New Flyer",
+        "name": "XD40 Suburban",
         "type": "conventional_bus",
         "length": 40,
         "length_units": "feet",
