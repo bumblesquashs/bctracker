@@ -423,5 +423,15 @@
         "vehicles": [
             { "low": 2470, "high": 2484 }
         ]
+    },
+    {
+        "visible": false,
+        "vehicles": [
+            { "low": 1, "high": 10 },
+            { "low": 6001, "high": 6091, "prefix": "0" },
+            { "low": 8300, "high": 8699, "prefix": "0" },
+            { "low": 9970, "high": 9999 },
+            { "low": 38701000, "high": 38701999 }
+        ]
     }
 ]
