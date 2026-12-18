@@ -1,6 +1,7 @@
 {
     "name": "Translink",
     "website": "https://translink.ca",
+    "disclaimer": "Some of the data used in this product or service is provided by permission of TransLink. TransLink assumes no responsibility for the accuracy or currency of the Data used in this product or service.",
     "default_system": "vancouver",
     "decorations": {
         "902": {

@@ -15,6 +15,7 @@ class Agency:
     id: str
     name: str
     website: str | None = None
+    disclaimer: str | None = None
     default_system: str | None = None
     decorations: dict[str: Decoration] = field(default_factory=dict)
     liveries: dict[str: Livery] = field(default_factory=dict)
@@ -30,6 +31,12 @@ class Agency:
     def url_id(self):
         '''The ID to use when making agency URLs'''
         return self.id
+    
+    @property
+    def display_website(self):
+        if self.website:
+            return self.website.removeprefix('https://').split('/')[0]
+        return None
     
     def __str__(self):
         return self.name
