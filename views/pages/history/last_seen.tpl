@@ -74,6 +74,7 @@
             </div>
         </div>
         
+        % show_renumbered_legend = any(a.vehicle.new_id for a in allocations)
         % show_transfer_legend = context.system and any(not a.active for a in allocations)
         % show_inactive_legend = any(a.last_date.days_since > 30 for a in allocations)
         % show_accidental_login_legend = any(a.last_record and a.last_record.warnings for a in allocations)
@@ -86,6 +87,14 @@
                 </div>
                 <div class="content">
                     <div class="info-box icon-legend">
+                        % if show_renumbered_legend:
+                            <div class="column section gap-5">
+                                <div class="row gap-10">
+                                    % include('components/status', icon='number', status_class='renumbered')
+                                    <div class="description">{{ context.format_model_category() }} has been renumbered</div>
+                                </div>
+                            </div>
+                        % end
                         % if show_transfer_legend:
                             <div class="column section gap-5">
                                 <div class="row gap-10">
@@ -227,11 +236,7 @@
                                                 <td>
                                                     <div class="row space-between">
                                                         % include('components/vehicle')
-                                                        % if context.system and not allocation.active:
-                                                            % include('components/status', icon='transfer', tooltip='Transferred')
-                                                        % elif allocation.inactive_status_class:
-                                                            % include('components/status', icon='calendar', status_class=allocation.inactive_status_class, tooltip=f'Last tracked {allocation.last_date.format_since()}')
-                                                        % end
+                                                        % include('components/vehicle_status', show_transferred=bool(context.system))
                                                     </div>
                                                 </td>
                                                 <td class="desktop-only">{{ allocation.last_date.format_long() }}</td>
@@ -308,11 +313,7 @@
                                                 <td>
                                                     <div class="row">
                                                         % include('components/vehicle')
-                                                        % if context.system and not allocation.active:
-                                                            % include('components/status', icon='transfer', tooltip='Transferred')
-                                                        % elif allocation.inactive_status_class:
-                                                            % include('components/status', icon='calendar', status_class=allocation.inactive_status_class, tooltip=f'Last tracked {allocation.last_date.format_since()}')
-                                                        % end
+                                                        % include('components/vehicle_status', show_transferred=bool(context.system))
                                                     </div>
                                                 </td>
                                                 <td class="desktop-only">{{ allocation.last_date.format_long() }}</td>

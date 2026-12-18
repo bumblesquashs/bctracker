@@ -93,6 +93,7 @@ class Order:
         order_amenities = data.pop('amenities', {})
         order_vehicles = data.pop('vehicles', [])
         show_all = data.pop('show_all', False)
+        overrides = data.pop('overrides', {})
         
         vehicles: list[Vehicle] = []
         for vehicle_data in order_vehicles:
@@ -155,5 +156,16 @@ class Order:
                     name = f'{name}{name_suffix}'
                 if version:
                     id = f'{id}-{version}'
-                vehicles.append(Vehicle(agency, id, name, order_id, model, **vehicle_data))
+                
+                try:
+                    vehicle = vehicle_data | overrides[id]
+                except KeyError:
+                    vehicle = vehicle_data
+                
+                if 'old_id' in vehicle:
+                    vehicle['old_id'] = str(vehicle['old_id'])
+                if 'new_id' in vehicle:
+                    vehicle['new_id'] = str(vehicle['new_id'])
+                
+                vehicles.append(Vehicle(agency, id, name, order_id, model, **vehicle))
         return cls(order_id, agency, model, vehicles, show_all)

@@ -150,12 +150,7 @@
                                                                                                 <td>
                                                                                                     <div class="row">
                                                                                                         % include('components/vehicle')
-                                                                                                        % allocation = next((a for a in vehicle_allocations if a.active), None)
-                                                                                                        % if allocation and allocation.inactive_status_class:
-                                                                                                            % include('components/status', icon='calendar', status_class=allocation.inactive_status_class, tooltip=f'Last tracked {allocation.last_seen.format_since()}')
-                                                                                                        % elif not allocation:
-                                                                                                            % include('components/status', icon='not-tracked', status_class='not-tracked', tooltip='Never tracked')
-                                                                                                        % end
+                                                                                                        % include('components/vehicle_status', allocation=next((a for a in vehicle_allocations if a.active), None))
                                                                                                     </div>
                                                                                                 </td>
                                                                                                 <td class="desktop-only">{{ first_seen_date.format_long() }}</td>
@@ -178,9 +173,9 @@
                                                                                         % else:
                                                                                             <tr>
                                                                                                 <td>
-                                                                                                    <div class="row space-between">
+                                                                                                    <div class="row">
                                                                                                         % include('components/vehicle', enable_link=False)
-                                                                                                        % include('components/status', icon='not-tracked', status_class='not-tracked', tooltip='Never tracked')
+                                                                                                        % include('components/vehicle_status')
                                                                                                     </div>
                                                                                                 </td>
                                                                                                 <td class="lighter-text" colspan="4">Unavailable</td>
