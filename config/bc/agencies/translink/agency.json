@@ -105,6 +105,9 @@
         }
     },
     "liveries": {
+        "red-blue-stripes": {
+            "name": "Red/Blue Stripes"
+        },
         "b-line": {
             "name": "B-Line"
         },

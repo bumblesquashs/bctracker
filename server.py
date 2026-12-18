@@ -8,6 +8,7 @@ import cherrypy as cp
 
 from database import Database
 
+from models.adherence import Adherence
 from models.context import Context
 from models.date import Date
 from models.download import DownloadTrigger
@@ -24,7 +25,7 @@ import services
 import settings
 
 # Increase the version to force CSS reload
-VERSION = 77
+VERSION = 78
 
 random = Random()
 
@@ -59,9 +60,6 @@ class Server(Bottle):
         self.add('/fleet/<vehicle_id>', self.fleet_overview)
         self.add('/fleet/<vehicle_id>/map', self.fleet_map)
         self.add('/fleet/<vehicle_id>/history', self.fleet_history)
-        self.add('/bus/<vehicle_id>', self.bus_overview)
-        self.add('/bus/<vehicle_id>/map', self.bus_map)
-        self.add('/bus/<vehicle_id>/history', self.bus_history)
         self.add('/history', self.history_last_seen)
         self.add('/history/first-seen', self.history_first_seen)
         self.add('/history/transfers', self.history_transfers)
@@ -88,7 +86,7 @@ class Server(Bottle):
         self.add('/stops/<stop_number>/schedule/<date_string:re:\\d{4}-\\d{2}-\\d{2}>', self.stop_schedule_date)
         self.add('/about', self.about)
         self.add('/nearby', self.nearby)
-        self.add('/themes', self.themes)
+        self.add('/health', self.health)
         self.add('/personalize', self.personalize)
         self.add('/favourites', self.favourites)
         self.add('/systems', self.systems)
@@ -111,6 +109,15 @@ class Server(Bottle):
         self.add('/api/admin/reset-cache/<reset_system_id>', self.api_admin_reset_cache, method='POST', add_context=False, require_admin=True, validate=False)
         self.add('/api/admin/reload-gtfs/<reload_system_id>', self.api_admin_reload_gtfs, method='POST', add_context=False, require_admin=True, validate=False)
         self.add('/api/admin/reload-realtime/<reload_system_id>', self.api_admin_reload_realtime, method='POST', add_context=False, require_admin=True, validate=False)
+        
+        # Deprecated
+        self.add('/bus/<vehicle_id>', self.bus_overview)
+        self.add('/bus/<vehicle_id>/map', self.bus_map)
+        self.add('/bus/<vehicle_id>/history', self.bus_history)
+        self.add('/bus/<agency_id>/<vehicle_id>', self.agency_bus_overview)
+        self.add('/bus/<agency_id>/<vehicle_id>/map', self.agency_bus_map)
+        self.add('/bus/<agency_id>/<vehicle_id>/history', self.agency_bus_history)
+        self.add('/themes', self.themes)
         
         # Errors
         self.error(403)(self.error_403)
@@ -686,21 +693,6 @@ class Server(Bottle):
             total_items=total_items
         )
     
-    def bus_overview(self, context: Context, vehicle_id: str):
-        if not context.agency and settings.current.province == Province.BC:
-            context.agency = repositories.agency.find('bc-transit')
-        redirect(context.url('fleet', vehicle_id))
-    
-    def bus_map(self, context: Context, vehicle_id: str):
-        if not context.agency and settings.current.province == Province.BC:
-            context.agency = repositories.agency.find('bc-transit')
-        redirect(context.url('fleet', vehicle_id, 'map'))
-    
-    def bus_history(self, context: Context, vehicle_id: str):
-        if not context.agency and settings.current.province == Province.BC:
-            context.agency = repositories.agency.find('bc-transit')
-        redirect(context.url('fleet', vehicle_id, 'history'))
-    
     def history_last_seen(self, context: Context):
         show_transfers = self.query_cookie('show_transfers', 'true') == 'true'
         allocations = [a for a in repositories.allocation.find_all_last_seen(context, None if show_transfers else True) if a.vehicle.visible]
@@ -918,6 +910,8 @@ class Server(Bottle):
         )
     
     def route_schedule(self, context: Context, route_number: str):
+        if not context.config.enable_sheets:
+            return self.route_schedule_date(context, route_number, context.today.format_db())
         route_number=route_number.replace('-and-', '/')
         if not context.system:
             routes = repositories.route.find_all(context, route_number=route_number)
@@ -1513,6 +1507,8 @@ class Server(Bottle):
         )
     
     def stop_schedule(self, context: Context, stop_number: str):
+        if not context.config.enable_sheets:
+            return self.stop_schedule_date(context, stop_number, context.today.format_db())
         if not context.system:
             stops = repositories.stop.find_all(context, stop_number=stop_number)
             if stops:
@@ -1652,8 +1648,56 @@ class Server(Bottle):
             stops=stops
         )
     
-    def themes(self, context: Context):
-        redirect(context.url('personalize'))
+    def health(self, context: Context):
+        positions = repositories.position.find_all(context)
+        allocations = [a for a in repositories.allocation.find_all_last_seen(context, None) if a.vehicle.visible]
+        average_adherence = Adherence.average([p.adherence for p in positions if p.adherence])
+
+        data_by_system = {}
+        if context.system:
+            records = repositories.record.find_since(context, context.today - timedelta(days=30))
+            records_by_date = {}
+            for record in records:
+                records_by_date.setdefault(record.date, []).append(record)
+            blocks = context.system.get_blocks()
+            routes = repositories.route.find_all(context)
+            non_trackable_routes = {r for r in routes if r.type != RouteType.BUS}
+            if non_trackable_routes:
+                blocks = [b for b in blocks if set(b.get_routes()).isdisjoint(non_trackable_routes)]
+            data_by_system[context.system] = {
+                'records': records_by_date,
+                'blocks': blocks,
+            }
+            history_systems = [context.system]
+        else:
+            history_systems = [s for s in repositories.system.find_all() if s.config.realtime_enabled and s.config.enable_realtime_trips]
+            if context.agency:
+                history_systems = [s for s in history_systems if s.agency == context.agency]
+            for system in history_systems:
+                records = repositories.record.find_since(system.context, system.context.today - timedelta(days=7))
+                records_by_date = {}
+                for record in records:
+                    records_by_date.setdefault(record.date, []).append(record)
+                blocks = system.get_blocks()
+                routes = repositories.route.find_all(system.context)
+                non_trackable_routes = [r for r in routes if r.type != RouteType.BUS]
+                if non_trackable_routes:
+                    blocks = [b for b in blocks if set(b.get_routes()).isdisjoint(non_trackable_routes)]
+                data_by_system[system] = {
+                    'records': records_by_date,
+                    'blocks': blocks,
+                }
+        return self.page(
+            context=context,
+            file='health',
+            title='System Health',
+            path=['health'],
+            positions=positions,
+            allocations=allocations,
+            average_adherence=average_adherence,
+            history_systems=history_systems,
+            data_by_system=data_by_system,
+        )
     
     def personalize(self, context: Context):
         themes = repositories.theme.find_all()
@@ -1958,6 +2002,43 @@ class Server(Bottle):
         except Exception as e:
             services.log.error(f'Error loading realtime data for {context}: {e}')
             return str(e)
+    
+    # =============================================================
+    # Deprecated
+    # =============================================================
+    
+    def bus_overview(self, context: Context, vehicle_id: str):
+        if not context.agency and settings.current.province == Province.BC:
+            context.agency = repositories.agency.find('bc-transit')
+        redirect(context.url('fleet', vehicle_id))
+    
+    def bus_map(self, context: Context, vehicle_id: str):
+        if not context.agency and settings.current.province == Province.BC:
+            context.agency = repositories.agency.find('bc-transit')
+        redirect(context.url('fleet', vehicle_id, 'map'))
+    
+    def bus_history(self, context: Context, vehicle_id: str):
+        if not context.agency and settings.current.province == Province.BC:
+            context.agency = repositories.agency.find('bc-transit')
+        redirect(context.url('fleet', vehicle_id, 'history'))
+    
+    def agency_bus_overview(self, context: Context, agency_id: str, vehicle_id: str):
+        if not context.agency_id:
+            context = Context.find(agency_id=agency_id)
+        redirect(context.url('fleet', vehicle_id))
+    
+    def agency_bus_map(self, context: Context, agency_id: str, vehicle_id: str):
+        if not context.agency_id:
+            context = Context.find(agency_id=agency_id)
+        redirect(context.url('fleet', vehicle_id, 'map'))
+    
+    def agency_bus_history(self, context: Context, agency_id: str, vehicle_id: str):
+        if not context.agency_id:
+            context = Context.find(agency_id=agency_id)
+        redirect(context.url('fleet', vehicle_id, 'history'))
+    
+    def themes(self, context: Context):
+        redirect(context.url('personalize'))
     
     # =============================================================
     # Errors

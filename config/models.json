@@ -23,6 +23,55 @@
         "length_units": "feet",
         "fuel": "Diesel/Electric Hybrid"
     },
+    "alstom-mk-v": {
+        "manufacturer": "Alstom",
+        "name": "MK V",
+        "type": "metro_train",
+        "length": 16.7,
+        "length_units": "metres"
+    },
+    "bombardier-art-mk-ii": {
+        "manufacturer": "Bombardier",
+        "name": "ART MK II",
+        "type": "metro_train",
+        "length": 17.35,
+        "length_units": "metres"
+    },
+    "bombardier-bilevel-cab": {
+        "manufacturer": "Bombardier",
+        "name": "BiLevel Cab",
+        "type": "heavy_rail_train",
+        "length": 85,
+        "length_units": "feet"
+    },
+    "bombardier-bilevel-coach": {
+        "manufacturer": "Bombardier",
+        "name": "BiLevel Coach",
+        "type": "heavy_rail_train",
+        "length": 85,
+        "length_units": "feet"
+    },
+    "bombardier-flexity-freedom": {
+        "manufacturer": "Bombardier",
+        "name": "Flexity Freedom",
+        "type": "light_rail_train",
+        "length": 30.2,
+        "length_units": "metres"
+    },
+    "bombardier-icts-mk-i": {
+        "manufacturer": "Bombardier",
+        "name": "ICTS MK I",
+        "type": "metro_train",
+        "length": 12.7,
+        "length_units": "metres"
+    },
+    "bombardier-innovia-metro-300-mk-iii": {
+        "manufacturer": "Bombardier",
+        "name": "INNOVIA Metro 300 MK III",
+        "type": "metro_train",
+        "length": 16.7,
+        "length_units": "metres"
+    },
     "byd-k7m": {
         "manufacturer": "BYD",
         "name": "K7M",
@@ -109,6 +158,14 @@
         "length_units": "feet",
         "fuel": "Diesel"
     },
+    "chevroley-arboc-4500-som26d": {
+        "manufacturer": "Chevrolet/ARBOC",
+        "name": "4500/SOM26D",
+        "type": "shuttle_bus",
+        "length": 26,
+        "length_units": "feet",
+        "fuel": "Diesel"
+    },
     "chevrolet-arboc-4500-som28d": {
         "manufacturer": "Chevrolet/ARBOC",
         "name": "4500/SOM28D",
@@ -145,8 +202,8 @@
         }
     },
     "damen-fast-ferry-4212": {
-        "name": "Fast Ferry 4212",
         "manufacturer": "Damen",
+        "name": "Fast Ferry 4212",
         "type": "passenger_ferry",
         "length": 42.2,
         "length_units": "metres",
@@ -156,8 +213,8 @@
         }
     },
     "damen-seabus": {
-        "name": "Seabus",
         "manufacturer": "Damen",
+        "name": "Seabus",
         "type": "passenger_ferry",
         "length": 34,
         "length_units": "metres",
@@ -283,6 +340,18 @@
         "length_units": "feet",
         "fuel": "Diesel"
     },
+    "hyundai-rotem-emu": {
+        "manufacturer": "Hyundai Rotem",
+        "name": "EMU",
+        "type": "metro_train",
+        "length": 20.5,
+        "length_units": "metres"
+    },
+    "hyundai-rotem-lrv": {
+        "manufacturer": "Hyundai Rotem",
+        "name": "LRV",
+        "type": "light_rail_train"
+    },
     "i-class": {
         "name": "I Class",
         "type": "roro_ferry",
@@ -405,6 +474,14 @@
         "length_units": "feet",
         "fuel": "Diesel/Electric Hybrid"
     },
+    "new-flyer-de40lfr": {
+        "manufacturer": "New Flyer",
+        "name": "DE40LFR",
+        "type": "conventional_bus",
+        "length": 40,
+        "length_units": "feet",
+        "fuel": "Diesel/Electric Hybrid"
+    },
     "new-flyer-de60lfr": {
         "manufacturer": "New Flyer",
         "name": "DE60LFR",
@@ -469,6 +546,14 @@
         "length_units": "feet",
         "fuel": "Diesel"
     },
+    "new-flyer-xd40-suburban": {
+        "manufacturer": "New Flyer",
+        "name": "XD40 Suburban",
+        "type": "conventional_bus",
+        "length": 40,
+        "length_units": "feet",
+        "fuel": "Diesel"
+    },
     "new-flyer-xd60": {
         "manufacturer": "New Flyer",
         "name": "XD60",
@@ -500,6 +585,14 @@
         "length": 40,
         "length_units": "feet",
         "fuel": "Battery Electric"
+    },
+    "new-flyer-xhe40": {
+        "manufacturer": "New Flyer",
+        "name": "XHE40",
+        "type": "conventional_bus",
+        "length": 40,
+        "length_units": "feet",
+        "fuel": "Hydrogen Fuel Cell"
     },
     "new-flyer-xn40": {
         "manufacturer": "New Flyer",
@@ -662,6 +755,32 @@
             "Vehicles": 138
         }
     },
+    "siemens-duewag-u2": {
+        "manufacturer": "Siemens/DüWag",
+        "name": "U2",
+        "type": "light_rail_train",
+        "length": 75.5,
+        "length_units": "feet"
+    },
+    "siemens-duewag-u2-ac": {
+        "manufacturer": "Siemens/DüWag",
+        "name": "U2-AC",
+        "type": "light_rail_train",
+        "length": 75.5,
+        "length_units": "feet"
+    },
+    "siemens-sd160": {
+        "manufacturer": "Siemens",
+        "name": "SD160",
+        "type": "light_rail_train",
+        "length": 81.4,
+        "length_units": "feet"
+    },
+    "siemens-s200": {
+        "manufacturer": "Siemens",
+        "name": "S200",
+        "type": "light_rail_train"
+    },
     "solaris-trollino-12": {
         "manufacturer": "Solaris",
         "name": "Trollino 12",
@@ -724,8 +843,8 @@
         "fuel": "Diesel"
     },
     "victoria-shipyards-seabus": {
-        "name": "Seabus",
         "manufacturer": "Victoria Shipyards",
+        "name": "Seabus",
         "type": "passenger_ferry",
         "length": 33.54,
         "length_units": "metres",
@@ -746,9 +865,16 @@
         "name": "(Unclassed)",
         "type": "roro_ferry"
     },
+    "utdc-icts-mk-i": {
+        "manufacturer": "UTDC",
+        "name": "ICTS MK I",
+        "type": "metro_train",
+        "length": 12.7,
+        "length_units": "metres"
+    },
     "yarrows-shipbuilders-seabus": {
-        "name": "Seabus",
         "manufacturer": "Yarrows Shipbuilders Limited",
+        "name": "Seabus",
         "type": "passenger_ferry",
         "length": 34.29,
         "length_units": "metres",

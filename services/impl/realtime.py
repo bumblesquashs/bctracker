@@ -75,7 +75,7 @@ class RealtimeService:
                     vehicle_id = str(-(index + 1))
                 
                 # Workaround for issue where buses incorrectly report as 9337, causing a bunch of "transfers" with the real 9337
-                if vehicle_id == '9337' and context.system_id != 'south-okanagan':
+                if context.agency_id == 'bc-transit' and vehicle_id == '9337' and context.system_id != 'south-okanagan':
                     continue
                 
                 try:

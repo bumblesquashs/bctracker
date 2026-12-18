@@ -50,6 +50,10 @@ class ModelType(Enum):
     SHUTTLE_BUS = 'Shuttle Bus'
     TROLLEY_BUS = 'Trolley Bus'
     
+    LIGHT_RAIL_TRAIN = 'Light Rail Train'
+    METRO_TRAIN = 'Metro Train'
+    HEAVY_RAIL_TRAIN = 'Heavy Rail Train'
+    
     RORO_FERRY = 'Roll On/Roll Off Ferry'
     PASSENGER_FERRY = 'Passenger Ferry'
     
@@ -78,6 +82,12 @@ class ModelType(Enum):
                 return ModelCategory.BUS
             case ModelType.TROLLEY_BUS:
                 return ModelCategory.BUS
+            case ModelType.LIGHT_RAIL_TRAIN:
+                return ModelCategory.TRAIN
+            case ModelType.METRO_TRAIN:
+                return ModelCategory.TRAIN
+            case ModelType.HEAVY_RAIL_TRAIN:
+                return ModelCategory.TRAIN
             case ModelType.RORO_FERRY:
                 return ModelCategory.FERRY
             case ModelType.PASSENGER_FERRY:

@@ -165,6 +165,27 @@ table tr:hover {
     background-color: #202020;
 }
 
+#calendar {
+    background-color: #202020;
+}
+
+#calendar-grid .day {
+    border-color: #202020;
+}
+
+#calendar-grid .day.selected {
+    border-color: #FFFFFF;
+}
+
+#calendar-grid .day.today {
+    border-bottom-color: #FFFFFF;
+}
+
+#calendar-grid .day.unavailable {
+    color: #FFFFFF;
+    background-color: #404040;
+}
+
 #content {
     background: var(--rainbow-background-light);
     background-attachment: fixed;
