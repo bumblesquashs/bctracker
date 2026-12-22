@@ -16,6 +16,7 @@ class Config:
     custom_route_numbers: dict[str, str] = field(default_factory=dict)
     default_model_category: ModelCategory = ModelCategory.VEHICLE
     default_route_colour: str | None = None
+    default_route_colour_variance: int = 0
     distance_scale: int = 1
     enable_force_gtfs: bool = True
     enable_blocks: bool = True

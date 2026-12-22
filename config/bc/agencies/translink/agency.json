@@ -163,6 +163,7 @@
             "6771": "SB"
         },
         "default_route_colour": "0082C8",
+        "default_route_colour_variance": 25,
         "enable_route_variants": false,
         "enable_stacked_headsigns": true,
         "enabled": false,
