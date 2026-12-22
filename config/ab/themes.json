@@ -8,5 +8,20 @@
         "name": "Edmonton Transit Service",
         "light": true,
         "dark": true
+    },
+    "pride": {
+        "name": "Pride",
+        "light": true,
+        "dark": true
+    },
+    "christmas": {
+        "name": "Christmas",
+        "visible": false,
+        "light": true
+    },
+    "halloween": {
+        "name": "Halloween",
+        "visible": false,
+        "dark": true
     }
 }
