@@ -179,6 +179,7 @@ class PositionRepository:
                 'layover',
                 'occupancy',
                 'timestamp',
+                'start_date',
                 'source',
             ],
             filters={
@@ -236,6 +237,7 @@ class PositionRepository:
                 'layover',
                 'occupancy',
                 'timestamp',
+                'start_date',
                 'source',
             ],
             filters=filters,
