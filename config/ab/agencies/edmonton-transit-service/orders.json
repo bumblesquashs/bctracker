@@ -586,6 +586,19 @@
         ]
     },
     {
+        "year": 2026,
+        "model": "nova-bus-lfs-4",
+        "prefix": "S",
+        "livery": "strathcona",
+        "amenities": {
+            "air_conditioned": false,
+            "cctv": false
+        },
+        "vehicles": [
+            { "low": 2043, "high": 2045 }
+        ]
+    },
+    {
         "year": 2010,
         "model": "nova-bus-lfs-hev-3",
         "prefix": "S",
