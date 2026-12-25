@@ -71,6 +71,7 @@ CREATE TABLE IF NOT EXISTS position (
     layover INTEGER,
     occupancy TEXT,
     timestamp REAL,
+    start_date TEXT,
     source TEXT,
     PRIMARY KEY (agency_id, vehicle_id)
 );

@@ -140,15 +140,19 @@ class Time:
         minute = self.minute
         second = self.second or 0
         
-        second += delta.seconds
+        second += int(delta.total_seconds())
         while second >= 60:
             second -= 60
             minute += 1
+        while second < 0:
+            second += 60
+            minute -= 1
         while minute >= 60:
             minute -= 60
             hour += 1
-        while hour >= 30:
-            hour -= 24
+        while minute < 0:
+            minute += 60
+            hour -= 1
         
         if self.second is None:
             second = None
@@ -159,15 +163,19 @@ class Time:
         minute = self.minute
         second = self.second or 0
         
-        second -= delta.seconds
+        second -= int(delta.total_seconds())
+        while second >= 60:
+            second -= 60
+            minute += 1
         while second < 0:
             second += 60
             minute -= 1
+        while minute >= 60:
+            minute -= 60
+            hour += 1
         while minute < 0:
             minute += 60
             hour -= 1
-        while hour < 0:
-            hour += 24
         
         if self.second is None:
             second = None
