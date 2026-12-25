@@ -31,7 +31,8 @@
             "MY": "FFD300"
         },
         "default_model_category": "bus",
-        "default_route_colour": "CF0000",
+        "default_route_colour": "FE0000",
+        "default_route_colour_variance": 20,
         "gtfs_url": "https://data.calgary.ca/download/npk7-z3bj/application%2Fx-zip-compressed",
         "invalid_realtime_percentage": 1.1,
         "max_invalid_positions": 20,
