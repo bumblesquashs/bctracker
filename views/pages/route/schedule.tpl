@@ -59,31 +59,35 @@
                                     </div>
                                     <div class="content">
                                         <div class="container inline">
-                                            % for direction in sorted({t.direction for t in service_group_trips}):
-                                                % direction_trips = [t for t in service_group_trips if t.direction == direction]
+                                            % all_first_stops = [t.first_stop for t in service_group_trips]
+                                            % first_stops = sorted(set(all_first_stops), key=lambda s: (-all_first_stops.count(s), s))
+                                            % for stop in first_stops:
+                                                % stop_trips = [t for t in service_group_trips if t.first_stop == stop]
                                                 <div class="section">
                                                     <div class="header" onclick="toggleSection(this)">
-                                                        <h4>{{ direction }}</h4>
+                                                        <div class="column">
+                                                            <h4>
+                                                                % include('components/stop', prefix='From', include_link=False)
+                                                            </h4>
+                                                            <a href="{{ stop.url() }}">View stop schedule and details</a>
+                                                        </div>
                                                         % include('components/toggle')
                                                     </div>
                                                     <div class="content">
                                                         <table>
                                                             <thead>
                                                                 <tr>
-                                                                    <th class="non-mobile">Start Time</th>
-                                                                    <th class="mobile-only">Start</th>
+                                                                    <th>Time</th>
                                                                     <th class="non-mobile">Headsign</th>
                                                                     % if config.enable_blocks:
                                                                         <th class="non-mobile">Block</th>
                                                                     % end
                                                                     <th>Trip</th>
-                                                                    <th class="desktop-only">First Stop</th>
                                                                 </tr>
                                                             </thead>
                                                             <tbody>
                                                                 % last_start_time = None
-                                                                % for trip in direction_trips:
-                                                                    % first_stop = trip.first_departure.stop
+                                                                % for trip in stop_trips:
                                                                     % start_time = trip.start_time
                                                                     % if not start_time.is_unknown and not last_start_time:
                                                                         % last_start_time = start_time
@@ -106,9 +110,6 @@
                                                                                     % include('components/headsign')
                                                                                 </span>
                                                                             </div>
-                                                                        </td>
-                                                                        <td class="desktop-only">
-                                                                            % include('components/stop', stop=first_stop)
                                                                         </td>
                                                                     </tr>
                                                                     % last_start_time = start_time
