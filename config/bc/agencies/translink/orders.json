@@ -78,8 +78,16 @@
         "vehicles": [
             { "low": 7101, "high": 7123, "year": 1995 },
             { "low": 7124, "high": 7150, "year": 1996 }
-        ]
+        ],
+        "overrides": {
+            "7104": { "new_id": 9750, "new_agency_id": "bc-transit" },
+            "7108": { "new_id": 9751, "new_agency_id": "bc-transit" },
+            "7129": { "new_id": 9756, "new_agency_id": "bc-transit" },
+            "7133": { "new_id": 9757, "new_agency_id": "bc-transit" },
+            "7138": { "new_id": 9758, "new_agency_id": "bc-transit" }
+        }
     },
+    
     {
         "year": 1996,
         "model": "new-flyer-d40lf",
@@ -90,7 +98,15 @@
         },
         "vehicles": [
             { "low": 7151, "high": 7243 }
-        ]
+        ],
+        "overrides": {
+            "7161": { "new_id": 9752, "new_agency_id": "bc-transit" },
+            "7162": { "new_id": 9759, "new_agency_id": "bc-transit" },
+            "7183": { "new_id": 9753, "new_agency_id": "bc-transit" },
+            "7228": { "new_id": 9754, "new_agency_id": "bc-transit" },
+            "7230": { "new_id": 9760, "new_agency_id": "bc-transit" },
+            "7240": { "new_id": 9755, "new_agency_id": "bc-transit" }
+        }
     },
     {
         "year": 1998,
@@ -163,12 +179,12 @@
             "cctv": false
         },
         "vehicles": [
-            { "id": 8001 },
-            { "id": 8002, "livery": "sweep" },
-            { "low": 8003, "high": 8009 },
-            { "id": 8010, "livery": "sweep" },
-            { "low": 8011, "high": 8021 }
-        ]
+            { "low": 8001, "high": 8021 }
+        ],
+        "overrides": {
+            "8002": { "livery": "sweep" },
+            "8010": { "livery": "sweep" }
+        }
     },
     {
         "year": 1999,
@@ -179,10 +195,11 @@
             "cctv": false
         },
         "vehicles": [
-            { "low": 8022, "high": 8028 },
-            { "id": 8029, "livery": "sweep" },
-            { "low": 8030, "high": 8047 }
-        ]
+            { "low": 8022, "high": 8047 }
+        ],
+        "overrides": {
+            "8029": { "livery": "sweep" }
+        }
     },
     {
         "year": 2000,
@@ -193,15 +210,15 @@
             "cctv": false
         },
         "vehicles": [
-            { "id": 8048 },
-            { "id": 8049, "livery": "sweep" },
-            { "low": 8050, "high": 8052 },
-            { "low": 8053, "high": 8054, "livery": "sweep" },
-            { "low": 8055, "high": 8092 },
-            { "id": 8093, "livery": "sweep" },
-            { "low": 8094, "high": 8099 },
+            { "low": 8048, "high": 8099 },
             { "id": 8101 }
-        ]
+        ],
+        "overrides": {
+            "8049": { "livery": "sweep" },
+            "8053": { "livery": "sweep" },
+            "8054": { "livery": "sweep" },
+            "8093": { "livery": "sweep" }
+        }
     },
     {
         "year": 2007,
@@ -212,7 +229,12 @@
         },
         "vehicles": [
             { "low": 8102, "high": 8117 }
-        ]
+        ],
+        "overrides": {
+            "8102": { "old_id": 80712 },
+            "8103": { "old_id": 80713 },
+            "8104": { "old_id": 80714 }
+        }
     },
     {
         "year": 2009,
@@ -230,30 +252,22 @@
         "model": "obi-orion-v-suburban",
         "livery": "sweep-suburban-grey",
         "vehicles": [
-            { "low": 9201, "high": 9209 },
-            { "id": 9210, "livery": "sweep-suburban-white" },
-            { "low": 9211, "high": 9224 },
-            { "id": 9225, "livery": "sweep-suburban-white" },
-            { "low": 9226, "high": 9236 },
-            { "id": 9237, "livery": "sweep-suburban-white" },
-            { "id": 9238 },
-            { "id": 9239, "livery": "sweep-suburban-white" },
-            { "id": 9240 },
-            { "id": 9241, "livery": "sweep-suburban-white" },
-            { "low": 9242, "high": 9244 },
-            { "id": 9245, "livery": "sweep-suburban-white" },
-            { "id": 9246 },
-            { "id": 9247, "livery": "sweep-suburban-white" },
-            { "low": 9248, "high": 9255 },
-            { "id": 9256, "livery": "sweep-suburban-white" },
-            { "low": 9257, "high": 9259 },
-            { "id": 9260, "livery": "sweep-suburban-white" },
-            { "low": 9261, "high": 9263 },
-            { "low": 9264, "high": 9265, "livery": "sweep-suburban-white" },
-            { "low": 9266, "high": 9270 },
-            { "id": 9271, "livery": "sweep-suburban-white" },
-            { "low": 9272, "high": 9276 }
-        ]
+            { "low": 9201, "high": 9276 }
+        ],
+        "overrides": {
+            "9210": { "livery": "sweep-suburban-white" },
+            "9225": { "livery": "sweep-suburban-white" },
+            "9237": { "livery": "sweep-suburban-white" },
+            "9239": { "livery": "sweep-suburban-white" },
+            "9241": { "livery": "sweep-suburban-white" },
+            "9245": { "livery": "sweep-suburban-white" },
+            "9247": { "livery": "sweep-suburban-white" },
+            "9256": { "livery": "sweep-suburban-white" },
+            "9260": { "livery": "sweep-suburban-white" },
+            "9264": { "livery": "sweep-suburban-white" },
+            "9265": { "livery": "sweep-suburban-white" },
+            "9271": { "livery": "sweep-suburban-white" }
+        }
     },
     {
         "year": 2008,
@@ -295,9 +309,15 @@
             "air_conditioned": false
         },
         "vehicles": [
-            { "low": 9605, "high": 9699 },
+            { "low": 9601, "high": 9699 },
             { "low": 9701, "high": 9725 }
-        ]
+        ],
+        "overrides": {
+            "9601": { "new_id": 80705 },
+            "9602": { "new_id": 80703 },
+            "9603": { "new_id": 80704 },
+            "9604": { "new_id": 80706 }
+        }
     },
     {
         "year": 2008,
@@ -309,17 +329,23 @@
         "vehicles": [
             { "low": 9726, "high": 9791 },
             { "low": 9797, "high": 9799 }
-        ]
+        ],
+        "overrides": {
+            "9797": { "old_id": 80801 },
+            "9798": { "old_id": 80802 },
+            "9799": { "old_id": 80803 }
+        }
     },
     {
         "year": 2012,
         "model": "new-flyer-xde60",
         "livery": "sweep-r-light",
         "vehicles": [
-            { "low": 12001, "high": 12023 },
-            { "id": 12024, "livery": "sweep-r-charcoal" },
-            { "id": 12025 }
-        ]
+            { "low": 12001, "high": 12025 }
+        ],
+        "overrides": {
+            "12024": { "livery": "sweep-r-charcoal" }
+        }
     },
     {
         "year": 2014,
@@ -351,8 +377,21 @@
         "livery": "sweep-r-charcoal",
         "vehicles": [
             { "low": 16101, "high": 16130 },
-            { "id": 16137 }
-        ]
+            { "low": 16131, "high": 16136, "version": 1 },
+            { "id": 16137 },
+            { "low": 16138, "high": 16140, "version": 1 }
+        ],
+        "overrides": {
+            "16131-1": { "new_id": 16131 },
+            "16132-1": { "new_id": 16132 },
+            "16133-1": { "new_id": 16133 },
+            "16134-1": { "new_id": 16134 },
+            "16135-1": { "new_id": 16135 },
+            "16136-1": { "new_id": 16136 },
+            "16138-1": { "new_id": 16138 },
+            "16139-1": { "new_id": 16139 },
+            "16140-1": { "new_id": 16140 }
+        }
     },
     {
         "year": 2016,
@@ -683,7 +722,47 @@
         "id_prefix": 80,
         "vehicles": [
             { "low": 701, "high": 706 }
-        ]
+        ],
+        "overrides": {
+            "80703": { "old_id": 9602 },
+            "80704": { "old_id": 9603 },
+            "80705": { "old_id": 9601 },
+            "80706": { "old_id": 9604 }
+        }
+    },
+    {
+        "year": 2007,
+        "model": "new-flyer-d60lfr",
+        "livery": "sweep-r-west-van-light",
+        "amenities": {
+            "air_conditioned": false
+        },
+        "id_prefix": 80,
+        "vehicles": [
+            { "low": 712, "high": 714 }
+        ],
+        "overrides": {
+            "80712": { "new_id": 8102 },
+            "80713": { "new_id": 8103 },
+            "80714": { "new_id": 8104 }
+        }
+    },
+    {
+        "year": 2008,
+        "model": "nova-bus-lfs-2",
+        "livery": "sweep-r-west-van-light",
+        "amenities": {
+            "air_conditioned": false
+        },
+        "id_prefix": 80,
+        "vehicles": [
+            { "low": 801, "high": 803 }
+        ],
+        "overrides": {
+            "80801": { "new_id": 9797 },
+            "80802": { "new_id": 9798 },
+            "80803": { "new_id": 9799 }
+        }
     },
     {
         "year": 2009,
@@ -716,15 +795,15 @@
             { "id": 16603, "name": 1603 },
             { "id": 16604, "name": 1604 },
             { "id": 16605, "name": 1605 },
-            { "id": 16139, "name": 1606 },
-            { "id": 16140, "name": 1607 },
-            { "id": 16131, "name": 1608 },
-            { "id": 16138, "name": 1609 },
-            { "id": 16134, "name": 1610 },
-            { "id": 16135, "name": 1611 },
-            { "id": 16136, "name": 1612 },
-            { "id": 16132, "name": 1613 },
-            { "id": 16133, "name": 1614 }
+            { "id": 16139, "name": 1606, "old_id": "16139-1" },
+            { "id": 16140, "name": 1607, "old_id": "16140-1" },
+            { "id": 16131, "name": 1608, "old_id": "16131-1" },
+            { "id": 16138, "name": 1609, "old_id": "16138-1" },
+            { "id": 16134, "name": 1610, "old_id": "16134-1" },
+            { "id": 16135, "name": 1611, "old_id": "16135-1" },
+            { "id": 16136, "name": 1612, "old_id": "16136-1" },
+            { "id": 16132, "name": 1613, "old_id": "16132-1" },
+            { "id": 16133, "name": 1614, "old_id": "16133-1" }
         ]
     },
     {

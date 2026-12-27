@@ -94,9 +94,7 @@
                                         <div class="column">
                                             <div class="row space-between">
                                                 % include('components/vehicle')
-                                                % if context.system and not allocation.active:
-                                                    % include('components/status', icon='transfer', tooltip='Transferred')
-                                                % end
+                                                % include('components/vehicle_status', show_transferred=bool(context.system), show_inactive=False)
                                             </div>
                                             <span class="non-desktop smaller-font">
                                                 % include('components/year_model', year_model=vehicle.year_model)

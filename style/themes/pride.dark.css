@@ -97,6 +97,7 @@
 a {
     color: #FFFFFF;
     text-decoration: underline;
+    --image-color: #FFFFFF;
 }
 
 a.route {
@@ -279,12 +280,9 @@ table tr:hover {
     color: #BFBFBF;
 }
 
-#search-results {
-    --image-color: #FFFFFF;
-}
-
 #search-results .result {
     color: #FFFFFF;
+    --image-color: #FFFFFF;
 }
 
 #search-results .result:hover {

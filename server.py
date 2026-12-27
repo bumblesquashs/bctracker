@@ -25,7 +25,7 @@ import services
 import settings
 
 # Increase the version to force CSS reload
-VERSION = 78
+VERSION = 79
 
 random = Random()
 

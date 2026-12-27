@@ -137,12 +137,12 @@
             "air_conditioned": false
         },
         "vehicles": [
-            { "low": 7783, "high": 7787 },
-            { "id": 7788, "livery": "calgary-stripes" },
-            { "low": 7789, "high": 7804 },
-            { "id": 7805, "livery": "calgary-stripes" },
-            { "low": 7806, "high": 7817 }
-        ]
+            { "low": 7783, "high": 7817 }
+        ],
+        "overrides": {
+            "7788": { "livery": "calgary-stripes" },
+            "7805": { "livery": "calgary-stripes" }
+        }
     },
     {
         "year": 2003,
@@ -151,10 +151,11 @@
             "air_conditioned": false
         },
         "vehicles": [
-            { "low": 7818, "high": 7856 },
-            { "id": 7857, "livery": "calgary-stripes" },
-            { "id": 7858 }
-        ]
+            { "low": 7818, "high": 7858 }
+        ],
+        "overrides": {
+            "7857": { "livery": "calgary-stripes" }
+        }
     },
     {
         "year": 2004,
@@ -163,23 +164,32 @@
             "air_conditioned": false
         },
         "vehicles": [
-            { "low": 7859, "high": 7880 },
-            { "low": 7881, "high": 7887, "livery": "calgary-stripes" },
-            { "low": 7888, "high": 7889 },
-            { "id": 7890, "livery": "calgary-stripes" }
-        ]
+            { "low": 7859, "high": 7890 }
+        ],
+        "overrides": {
+            "7881": { "livery": "calgary-stripes" },
+            "7882": { "livery": "calgary-stripes" },
+            "7883": { "livery": "calgary-stripes" },
+            "7884": { "livery": "calgary-stripes" },
+            "7885": { "livery": "calgary-stripes" },
+            "7886": { "livery": "calgary-stripes" },
+            "7887": { "livery": "calgary-stripes" },
+            "7890": { "livery": "calgary-stripes" }
+        }
     },
     {
         "year": 2005,
         "model": "new-flyer-d40lf",
+        "livery": "calgary-stripes",
         "amenities": {
             "air_conditioned": false
         },
         "vehicles": [
-            { "low": 7891, "high": 7920, "livery": "calgary-stripes" },
-            { "id": 7921 },
-            { "low": 7922, "high": 7962, "livery": "calgary-stripes" }
-        ]
+            { "low": 7891, "high": 7962 }
+        ],
+        "overrides": {
+            "7921": { "livery": "calgary-wave" }
+        }
     },
     {
         "year": 2006,
@@ -196,7 +206,7 @@
         "model": "new-flyer-d40lf",
         "vehicles": [
             { "low": 7981, "high": 8015, "livery": "calgary-stripes" },
-            { "low": 8016, "high": 8065, "livery": "calgary-wave" }
+            { "low": 8016, "high": 8065 }
         ]
     },
     {
