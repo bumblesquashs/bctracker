@@ -690,6 +690,17 @@
     },
     {
         "year": 2026,
+        "model": "alexander-dennis-enviro500-lhd",
+        "livery": "blue-sweep-charcoal",
+        "amenities": {
+            "usb_charging": true
+        },
+        "vehicles": [
+            { "low": 26401, "high": 26406 }
+        ]
+    },
+    {
+        "year": 2026,
         "model": "chevrolet-girardin-4500-g5",
         "livery": "blue-sweep-charcoal",
         "vehicles": [
