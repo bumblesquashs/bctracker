@@ -96,7 +96,10 @@ class RealtimeService:
                 if not vehicle.is_known:
                     continue
                 date = context.today
-                time = context.now
+                if position.timestamp:
+                    time = position.timestamp.time
+                else:
+                    time = context.now
                 
                 if position.start_date and position.start_date != date:
                     relative_date = date
