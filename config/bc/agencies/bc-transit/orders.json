@@ -514,7 +514,17 @@
         },
         "vehicles": [
             { "low": 7500, "high": 7524 }
-        ]
+        ],
+        "overrides": {
+            "7520": {
+                "decoration": {
+                    "text": "🎨",
+                    "description": "Indigenous Artwork",
+                    "artist": "Elder Butch",
+                    "website": "https://www.bctransit.com/indigenous-bus-design/"
+                }
+            }
+        }
     },
     {
         "year": 2026,
@@ -691,6 +701,10 @@
     {
         "year": 2022,
         "model": "proterra-zx5",
+        "decoration": {
+            "text": "⚡",
+            "description": "Battery Bus Demo"
+        },
         "demo": true,
         "livery": null,
         "vehicles": [
@@ -773,7 +787,15 @@
         "model": "nova-bus-lfs-4",
         "vehicles": [
             { "low": 9447, "high": 9486 }
-        ]
+        ],
+        "overrides": {
+            "9458": {
+                "decoration": {
+                    "text": "🏳️‍🌈",
+                    "description": "Pride Bus"
+                }
+            }
+        }
     },
     {
         "year": 2008,

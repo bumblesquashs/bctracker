@@ -9,6 +9,7 @@ from dataclasses import dataclass, field
 
 from models.amenity import Amenity
 from models.context import Context
+from models.decoration import Decoration
 from models.model import Model, ModelCategory
 
 import helpers
@@ -24,6 +25,7 @@ class Vehicle:
     order_id: int | None = None
     model: Model | None = None
     year: int | None = None
+    decoration: Decoration | None = None
     visible: bool = True
     demo: bool = False,
     livery: str | None = None
@@ -94,10 +96,6 @@ class Vehicle:
     
     def url(self, *args, **kwargs):
         return self.context.url('fleet', self, *args, **kwargs)
-    
-    def find_decoration(self):
-        '''Returns the decoration for this vehicle, if one exists'''
-        return self.agency.get_decoration(self.id)
     
     def find_old(self) -> Vehicle | None:
         if self.old_id:

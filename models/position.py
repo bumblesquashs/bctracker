@@ -157,7 +157,7 @@ class Position:
             data['vehicle_year_model'] = year_model.replace("'", '&apos;')
         else:
             data['vehicle_year_model'] = 'Unknown Year/Model'
-        decoration = self.vehicle.find_decoration()
+        decoration = self.vehicle.decoration
         if decoration and decoration.enabled:
             data['decoration'] = str(decoration)
         if self.vehicle.livery:
