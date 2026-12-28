@@ -5,31 +5,27 @@
         "vehicles": [
             {
                 "id": 1001,
-                "decoration": {
-                    "text": "🐻",
-                    "description": "Summer Grizzly"
-                }
+                "decorations": [
+                    { "text": "🐻", "description": "Summer Grizzly" }
+                ]
             },
             {
                 "id": 1002,
-                "decoration": {
-                    "text": "🐺",
-                    "description": "Winter Wolf"
-                }
+                "decorations": [
+                    { "text": "🐺", "description": "Winter Wolf" }
+                ]
             },
             {
                 "id": 1003,
-                "decoration": {
-                    "text": "🦌",
-                    "description": "Elk"
-                }
+                "decorations": [
+                    { "text": "🦌", "description": "Elk" }
+                ]
             },
             {
                 "id": 1004,
-                "decoration": {
-                    "text": "🐐",
-                    "description": "Spring Goat"
-                }
+                "decorations": [
+                    { "text": "🐐", "description": "Spring Goat" }
+                ]
             }
         ]
     },
@@ -39,17 +35,15 @@
         "vehicles": [
             {
                 "id": 1005,
-                "decoration": {
-                    "text": "🫎",
-                    "description": "Fall Moose"
-                }
+                "decorations": [
+                    { "text": "🫎", "description": "Fall Moose" }
+                ]
             },
             {
                 "id": 1006,
-                "decoration": {
-                    "text": "🐑",
-                    "description": "Summer Sheep"
-                }
+                "decorations": [
+                    { "text": "🐑", "description": "Summer Sheep" }
+                ]
             }
         ]
     },
@@ -59,17 +53,15 @@
         "vehicles": [
             {
                 "id": 1007,
-                "decoration": {
-                    "text": "🦌",
-                    "description": "Deer"
-                }
+                "decorations": [
+                    { "text": "🦌", "description": "Deer" }
+                ]
             },
             {
                 "id": 1008,
-                "decoration": {
-                    "text": "🦊",
-                    "description": "Fox"
-                }
+                "decorations": [
+                    { "text": "🦊", "description": "Fox" }
+                ]
             }
         ]
     },
@@ -79,17 +71,15 @@
         "vehicles": [
             {
                 "id": 1011,
-                "decoration": {
-                    "text": "🐆",
-                    "description": "Summer Cougar"
-                }
+                "decorations": [
+                    { "text": "🐆", "description": "Summer Cougar" }
+                ]
             },
             {
                 "id": 1012,
-                "decoration": {
-                    "text": "🐆",
-                    "description": "Winter Lynx"
-                }
+                "decorations": [
+                    { "text": "🐆", "description": "Winter Lynx" }
+                ]
             }
         ]
     },
@@ -99,17 +89,15 @@
         "vehicles": [
             {
                 "id": 1013,
-                "decoration": {
-                    "text": "🦌",
-                    "description": "Winter Elk"
-                }
+                "decorations": [
+                    { "text": "🦌", "description": "Winter Elk" }
+                ]
             },
             {
                 "id": 1014,
-                "decoration": {
-                    "text": "🐻",
-                    "description": "Spring Black Bear"
-                }
+                "decorations": [
+                    { "text": "🐻", "description": "Spring Black Bear" }
+                ]
             }
         ]
     },
@@ -119,10 +107,9 @@
         "vehicles": [
             {
                 "id": 1015,
-                "decoration": {
-                    "text": "🐟",
-                    "description": "Trout"
-                }
+                "decorations": [
+                    { "text": "🐟", "description": "Trout" }
+                ]
             }
         ]
     },
@@ -132,24 +119,21 @@
         "vehicles": [
             {
                 "id": 1017,
-                "decoration": {
-                    "text": "🐺",
-                    "description": "Fall Coyote"
-                }
+                "decorations": [
+                    { "text": "🐺", "description": "Fall Coyote" }
+                ]
             },
             {
                 "id": 1018,
-                "decoration": {
-                    "text": "🦫",
-                    "description": "Summer Beaver"
-                }
+                "decorations": [
+                    { "text": "🦫", "description": "Summer Beaver" }
+                ]
             },
             {
                 "id": 1019,
-                "decoration": {
-                    "text": "🦌",
-                    "description": "Winter Mule Deer"
-                }
+                "decorations": [
+                    { "text": "🦌", "description": "Winter Mule Deer" }
+                ]
             }
         ]
     },
@@ -159,10 +143,9 @@
         "vehicles": [
             {
                 "id": 1021,
-                "decoration": {
-                    "text": "🦊",
-                    "description": "Summer Fox"
-                }
+                "decorations": [
+                    { "text": "🦊", "description": "Summer Fox" }
+                ]
             }
         ]
     },
@@ -172,24 +155,21 @@
         "vehicles": [
             {
                 "id": 1022,
-                "decoration": {
-                    "text": "🐾",
-                    "description": "Marmot"
-                }
+                "decorations": [
+                    { "text": "🐾", "description": "Marmot" }
+                ]
             },
             {
                 "id": 1023,
-                "decoration": {
-                    "text": "🐻",
-                    "description": "Spring Grizzly"
-                }
+                "decorations": [
+                    { "text": "🐻", "description": "Spring Grizzly" }
+                ]
             },
             {
                 "id": 1024,
-                "decoration": {
-                    "text": "🐆",
-                    "description": "Summer Lynx"
-                }
+                "decorations": [
+                    { "text": "🐆", "description": "Summer Lynx" }
+                ]
             }
         ]
     },
@@ -199,31 +179,27 @@
         "vehicles": [
             {
                 "id": 1026,
-                "decoration": {
-                    "text": "🦌",
-                    "description": "Elk"
-                }
+                "decorations": [
+                    { "text": "🦌", "description": "Elk" }
+                ]
             },
             {
                 "id": 1027,
-                "decoration": {
-                    "text": "🫎",
-                    "description": "Moose"
-                }
+                "decorations": [
+                    { "text": "🫎", "description": "Moose" }
+                ]
             },
             {
                 "id": 1028,
-                "decoration": {
-                    "text": "🦬",
-                    "description": "Bison"
-                }
+                "decorations": [
+                    { "text": "🦬", "description": "Bison" }
+                ]
             },
             {
                 "id": 1029,
-                "decoration": {
-                    "text": "🐺",
-                    "description": "Wolf"
-                }
+                "decorations": [
+                    { "text": "🐺", "description": "Wolf" }
+                ]
             }
         ]
     },
@@ -233,17 +209,15 @@
         "vehicles": [
             {
                 "id": 1030,
-                "decoration": {
-                    "text": "🐇",
-                    "description": "Hare"
-                }
+                "decorations": [
+                    { "text": "🐇", "description": "Hare" }
+                ]
             },
             {
                 "id": 1031,
-                "decoration": {
-                    "text": "🐾",
-                    "description": "Marten"
-                }
+                "decorations": [
+                    { "text": "🐾", "description": "Marten" }
+                ]
             }
         ]
     },
@@ -253,10 +227,9 @@
         "vehicles": [
             {
                 "id": 1032,
-                "decoration": {
-                    "text": "🦊",
-                    "description": "Fox"
-                }
+                "decorations": [
+                    { "text": "🦊", "description": "Fox" }
+                ]
             }
         ]
     },
@@ -266,10 +239,9 @@
         "vehicles": [
             {
                 "id": 1033,
-                "decoration": {
-                    "text": "🐺",
-                    "description": "Summer Wolf"
-                }
+                "decorations": [
+                    { "text": "🐺", "description": "Summer Wolf" }
+                ]
             }
         ]
     },
@@ -279,10 +251,9 @@
         "vehicles": [
             {
                 "id": 1034,
-                "decoration": {
-                    "text": "🫎",
-                    "description": "Summer Moose"
-                }
+                "decorations": [
+                    { "text": "🫎", "description": "Summer Moose" }
+                ]
             }
         ]
     },
@@ -292,10 +263,9 @@
         "vehicles": [
             {
                 "id": 1035,
-                "decoration": {
-                    "text": "🐆",
-                    "description": "Spring Cougar"
-                }
+                "decorations": [
+                    { "text": "🐆", "description": "Spring Cougar" }
+                ]
             }
         ]
     },
@@ -305,31 +275,27 @@
         "vehicles": [
             {
                 "id": 1036,
-                "decoration": {
-                    "text": "🦌",
-                    "description": "White Deer"
-                }
+                "decorations": [
+                    { "text": "🦌", "description": "White Deer" }
+                ]
             },
             {
                 "id": 1037,
-                "decoration": {
-                    "text": "🦬",
-                    "description": "Bison"
-                }
+                "decorations": [
+                    { "text": "🦬", "description": "Bison" }
+                ]
             },
             {
                 "id": 1038,
-                "decoration": {
-                    "text": "🐺",
-                    "description": "Wolf"
-                }
+                "decorations": [
+                    { "text": "🐺", "description": "Wolf" }
+                ]
             },
             {
                 "id": 1039,
-                "decoration": {
-                    "text": "🐐",
-                    "description": "Goat"
-                }
+                "decorations": [
+                    { "text": "🐐", "description": "Goat" }
+                ]
             }
         ]
     },
@@ -340,24 +306,21 @@
             { "id": 1042 },
             {
                 "id": 1043,
-                "decoration": {
-                    "text": "🐻",
-                    "description": "Black Bear"
-                }
+                "decorations": [
+                    { "text": "🐻", "description": "Black Bear" }
+                ]
             },
             {
                 "id": 1044,
-                "decoration": {
-                    "text": "🐆",
-                    "description": "Lynx"
-                }
+                "decorations": [
+                    { "text": "🐆", "description": "Lynx" }
+                ]
             },
             {
                 "id": 1045,
-                "decoration": {
-                    "text": "🐾",
-                    "description": "Wolverine"
-                }
+                "decorations": [
+                    { "text": "🐾", "description": "Wolverine" }
+                ]
             }
         ]
     },
@@ -367,17 +330,15 @@
         "vehicles": [
             {
                 "id": 1046,
-                "decoration": {
-                    "text": "🐾",
-                    "description": "Pika"
-                }
+                "decorations": [
+                    { "text": "🐾", "description": "Pika" }
+                ]
             },
             {
                 "id": 1047,
-                "decoration": {
-                    "text": "🦉",
-                    "description": "Owl"
-                }
+                "decorations": [
+                    { "text": "🦉", "description": "Owl" }
+                ]
             },
             { "id": 1048 }
         ]
@@ -388,18 +349,16 @@
         "vehicles": [
             {
                 "id": 1049,
-                "decoration": {
-                    "text": "🐾",
-                    "description": "Marten"
-                }
+                "decorations": [
+                    { "text": "🐾", "description": "Marten" }
+                ]
             },
             { "id": 1050 },
             {
                 "id": 1051,
-                "decoration": {
-                    "text": "🐾",
-                    "description": "Loon"
-                }
+                "decorations": [
+                    { "text": "🐾", "description": "Loon" }
+                ]
             }
         ]
     },

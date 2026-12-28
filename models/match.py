@@ -43,7 +43,7 @@ class Match:
             case 'stop':
                 data = self.entity.get_json()
             case 'vehicle':
-                decoration = self.entity.decoration
+                decoration = self.entity.active_decoration(self.context.today)
                 data = {
                     'id': self.entity.id,
                     'name': self.entity.name,
@@ -51,7 +51,7 @@ class Match:
                     'model_category': str(self.entity.model_category),
                     'prefix_title': self.entity.model_category.prefix_title,
                     'icon': self.entity.icon,
-                    'decoration': str(decoration) if decoration and decoration.is_active(self.context.today) else None,
+                    'decoration': str(decoration) if decoration else None,
                 }
         return {
             'agency_id': self.context.agency_id,

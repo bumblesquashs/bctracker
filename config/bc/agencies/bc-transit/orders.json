@@ -517,12 +517,14 @@
         ],
         "overrides": {
             "7520": {
-                "decoration": {
-                    "text": "🎨",
-                    "description": "Indigenous Artwork",
-                    "artist": "Elder Butch",
-                    "website": "https://www.bctransit.com/indigenous-bus-design/"
-                }
+                "decorations": [
+                    {
+                        "text": "🎨",
+                        "description": "Indigenous Artwork",
+                        "artist": "Elder Butch",
+                        "website": "https://www.bctransit.com/indigenous-bus-design/"
+                    }
+                ]
             }
         }
     },
@@ -701,10 +703,9 @@
     {
         "year": 2022,
         "model": "proterra-zx5",
-        "decoration": {
-            "text": "⚡",
-            "description": "Battery Bus Demo"
-        },
+        "decorations": [
+            { "text": "⚡", "description": "Battery Bus Demo" }
+        ],
         "demo": true,
         "livery": null,
         "vehicles": [
@@ -790,10 +791,9 @@
         ],
         "overrides": {
             "9458": {
-                "decoration": {
-                    "text": "🏳️‍🌈",
-                    "description": "Pride Bus"
-                }
+                "decorations": [
+                    { "text": "🏳️‍🌈", "description": "Pride Bus" }
+                ]
             }
         }
     },

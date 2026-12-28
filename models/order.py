@@ -163,8 +163,8 @@ class Order:
                 except KeyError:
                     vehicle = vehicle_data.copy()
                 
-                if 'decoration' in vehicle:
-                    vehicle['decoration'] = Decoration(**vehicle['decoration'])
+                if 'decorations' in vehicle:
+                    vehicle['decorations'] = [Decoration(**d) for d in vehicle['decorations']]
                 if 'old_id' in vehicle:
                     vehicle['old_id'] = str(vehicle['old_id'])
                 if 'new_id' in vehicle:
