@@ -63,7 +63,7 @@
         "default_route_colour": "0082C8",
         "enable_route_variants": false,
         "enable_stacked_headsigns": true,
-        "enabled": true,
+        "enabled": false,
         "gtfs_url": "https://gtfs-static.translink.ca/gtfs/google_transit.zip",
         "realtime_ais": true,
         "realtime_update_frequency": 2,
