@@ -1,7 +1,7 @@
 
-import sqlite3
 import shutil
 from dataclasses import dataclass, field
+from sqlalchemy import create_engine, Engine
 
 from models.row import Row
 
@@ -11,54 +11,32 @@ import settings
 class Database:
     
     name: str = field(default_factory=lambda: settings.current.province.database_name)
-    connection: sqlite3.Connection | None = field(default=None, init=False)
+    foreign_keys: bool = True
+    script_file: str | None = 'startup'
+    engine: Engine = field(default=None, init=None)
     
-    def connect(self, foreign_keys=True, script_file='startup'):
-        '''Opens a connection to the database and runs setup scripts'''
-        if self.connection:
-            return
-        self.connection = sqlite3.connect(f'data/{self.name}.db', check_same_thread=False)
-        if foreign_keys:
-            self.connection.execute('PRAGMA foreign_keys = 1')
+    def __post_init__(self):
+        self.engine = create_engine(f'sqlite:///data/{self.name}.db')
+        if self.foreign_keys:
+            self.execute('PRAGMA foreign_keys = 1')
         else:
-            self.connection.execute('PRAGMA foreign_keys = 0')
-        self.connection.execute('PRAGMA case_sensitive_like = 0')
-        
-        if script_file:
-            with open(f'sql/{script_file}.sql', 'r') as file:
+            self.execute('PRAGMA foreign_keys = 0')
+        if self.script_file:
+            with open(f'sql/{self.script_file}.sql', 'r') as file:
                 script = file.read()
-            self.connection.cursor().executescript(script)
-        
-        self.commit()
-    
-    def disconnect(self):
-        '''Closes the connection to the database'''
-        if not self.connection:
-            return
-        self.connection.close()
-        self.connection = None
+            with self.engine.begin() as connection:
+                connection.connection.executescript(script)
     
     def archive(self):
         '''Creates a duplicate database file in the archives folder'''
         shutil.copyfile(f'./data/{self.name}.db', f'./archives/{self.name}.db')
     
-    def commit(self):
-        '''Saves all changes made to the database'''
-        if not self.connection:
-            return
-        self.connection.commit()
-    
     def execute(self, sql, args=None):
         '''Runs a generic SQL script with the given arguments'''
-        if not self.connection:
-            return
-        args = [] if args is None else args
-        
         if type(args) is list:
             args = tuple(args)
-        if args:
-            return self.connection.cursor().execute(sql, args)
-        return self.connection.cursor().execute(sql)
+        with self.engine.begin() as connection:
+            return connection.exec_driver_sql(sql, args)
     
     def select(self, table, columns, distinct=False, ctes=None, join_type='', joins=None, filters=None, operation='AND', group_by=None, order_by=None, limit=None, page=None, custom_args=None, initializer=None):
         '''Executes a SELECT script and returns the selected rows'''

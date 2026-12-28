@@ -167,7 +167,6 @@ class RealtimeService:
                         repositories.allocation.set_last_record(allocation_id, record_id)
             except Exception as e:
                 services.log.error(f'Failed to update records: {e}')
-        self.database.commit()
     
     def get_last_updated(self):
         '''Returns the timestamp that realtime data was last updated'''

@@ -132,8 +132,6 @@ class Server(Bottle):
         
         cp.config.update('server.conf')
         
-        self.database.connect()
-        
         if args.debug:
             services.log.debug('Starting bottle in DEBUG mode')
             debug(True)
@@ -175,7 +173,6 @@ class Server(Bottle):
         services.log.info('Server shut down')
         self.running = False
         services.cron.stop()
-        self.database.disconnect()
         if cp.server.running:
             cp.server.stop()
     

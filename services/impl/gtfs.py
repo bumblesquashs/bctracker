@@ -157,8 +157,6 @@ class GTFSService:
             apply_csv(download_id, context, 'trips', repositories.trip.create)
             apply_csv(download_id, context, 'stop_times', repositories.departure.create)
         apply_csv(download_id, context, 'shapes', repositories.point.create)
-        
-        self.database.commit()
     
     def validate(self, context: Context):
         '''Checks that the GTFS for the given context is up-to-date'''

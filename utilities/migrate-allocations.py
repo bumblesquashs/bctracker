@@ -40,11 +40,8 @@ import settings
 
 province = settings.current.province
 
-old_db = Database(f'{province.database_name}-old')
+old_db = Database(f'{province.database_name}-old', script_file=None)
 new_db = Database(f'{province.database_name}-new')
-
-old_db.connect(script_file=None)
-new_db.connect()
 
 unexpected_updates = []
 
@@ -427,8 +424,3 @@ for allocation_id in allocation_ids:
 
 for update in unexpected_updates:
     print(update)
-
-new_db.commit()
-
-old_db.disconnect()
-new_db.disconnect()

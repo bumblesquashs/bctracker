@@ -16,8 +16,7 @@ repositories.system = SystemRepository()
 
 repositories.system.load()
 
-database = Database()
-database.connect(foreign_keys=False)
+database = Database(foreign_keys=False)
 
 database.execute('''
     INSERT INTO record (record_id, bus_number, date, system_id, block_id, routes, start_time, end_time, first_seen, last_seen)
@@ -94,6 +93,3 @@ for bus in first_records.keys():
         'last_seen_system_id': last_record.system.id,
         'last_record_id': last_record.id
     })
-
-database.commit()
-database.disconnect()

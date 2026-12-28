@@ -11,6 +11,7 @@ pip install google
 pip install python-crontab
 pip install python-dotenv
 pip install pytest
+pip install sqlalchemy
 
 # Create directories
 mkdir -p archives/gtfs

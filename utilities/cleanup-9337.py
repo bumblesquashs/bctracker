@@ -8,7 +8,6 @@ sys.path.insert(1, os.path.join(sys.path[0], '..'))
 from database import Database
 
 database = Database()
-database.connect()
 
 allocation_rows = database.select(
     table='allocation',
@@ -135,6 +134,3 @@ database.update(
         'allocation_id': allocation_id
     }
 )
-
-database.commit()
-database.disconnect()

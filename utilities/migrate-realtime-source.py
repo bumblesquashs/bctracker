@@ -8,7 +8,6 @@ sys.path.insert(1, os.path.join(sys.path[0], '..'))
 from database import Database
 
 database = Database()
-database.connect()
 
 database.execute("DROP TABLE position")
 database.execute("ALTER TABLE allocation ADD last_seen_source TEXT")
@@ -31,6 +30,3 @@ database.update(
         "agency_id": "bc-ferries"
     }
 )
-
-database.commit()
-database.disconnect()
