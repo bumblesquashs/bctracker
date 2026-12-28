@@ -158,7 +158,7 @@ class Position:
         else:
             data['vehicle_year_model'] = 'Unknown Year/Model'
         decoration = self.vehicle.decoration
-        if decoration and decoration.enabled:
+        if decoration and decoration.is_active(self.context.today):
             data['decoration'] = str(decoration)
         if self.vehicle.livery:
             data['livery'] = self.vehicle.livery

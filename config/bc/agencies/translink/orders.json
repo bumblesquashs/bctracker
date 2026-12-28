@@ -298,7 +298,8 @@
             "9540": {
                 "decoration": {
                     "text": "🦌",
-                    "description": "Reindeer Bus (Vixen)"
+                    "description": "Reindeer Bus (Vixen)",
+                    "months": [ 12 ]
                 }
             }
         }
@@ -318,7 +319,8 @@
             "9543": {
                 "decoration": {
                     "text": "🦌",
-                    "description": "Reindeer Bus (Comet)"
+                    "description": "Reindeer Bus (Comet)",
+                    "months": [ 12 ]
                 }
             }
         }
@@ -342,7 +344,8 @@
             "9683": {
                 "decoration": {
                     "text": "🦌",
-                    "description": "Reindeer Bus (Dancer)"
+                    "description": "Reindeer Bus (Dancer)",
+                    "months": [ 12 ]
                 }
             }
         }
@@ -364,7 +367,8 @@
                 "old_id": 80802,
                 "decoration": {
                     "text": "🦌",
-                    "description": "Reindeer Bus (Blitzen)"
+                    "description": "Reindeer Bus (Blitzen)",
+                    "months": [ 12 ]
                 }
             },
             "9799": { "old_id": 80803 }
@@ -481,7 +485,8 @@
             "18330": {
                 "decoration": {
                     "text": "🦌",
-                    "description": "Reindeer Bus (Rudolph)"
+                    "description": "Reindeer Bus (Rudolph)",
+                    "months": [ 12 ]
                 }
             }
         }
@@ -768,7 +773,8 @@
             "26604": {
                 "decoration": {
                     "text": "🦌",
-                    "description": "Reindeer Bus (Prancer)"
+                    "description": "Reindeer Bus (Prancer)",
+                    "months": [ 12 ]
                 }
             }
         }
@@ -856,7 +862,8 @@
             "80909": {
                 "decoration": {
                     "text": "🦌",
-                    "description": "Reindeer Bus (Donner)"
+                    "description": "Reindeer Bus (Donner)",
+                    "months": [ 12 ]
                 }
             }
         }

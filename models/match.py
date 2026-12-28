@@ -51,7 +51,7 @@ class Match:
                     'model_category': str(self.entity.model_category),
                     'prefix_title': self.entity.model_category.prefix_title,
                     'icon': self.entity.icon,
-                    'decoration': str(decoration) if decoration and decoration.enabled else None,
+                    'decoration': str(decoration) if decoration and decoration.is_active(self.context.today) else None,
                 }
         return {
             'agency_id': self.context.agency_id,
