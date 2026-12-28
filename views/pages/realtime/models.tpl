@@ -266,6 +266,12 @@
         % elif not context.realtime_loaded:
             <h3>{{ context }} realtime information is unavailable</h3>
             <p>System data is currently loading and will be available soon.</p>
+        % elif config.realtime_ais and not config.realtime_url:
+            <h3>Ferry tracking is unavailable</h3>
+            <p>
+                Our AIS data source has unfortunately shut down.
+                We're hoping to find a replacement soon, so please check again later!
+            </p>
         % elif not show_nis:
             <h3>There are no {{ context }} {{ context.format_model_category(0).lower() }} in service right now</h3>
             <p>You can see all active {{ context.format_model_category(2).lower() }}, including ones not in service, by selecting the <b>Show NIS {{ context.format_model_category(2) }}</b> checkbox.</p>

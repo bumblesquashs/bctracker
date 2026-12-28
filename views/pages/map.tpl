@@ -23,6 +23,9 @@
     % if not config.realtime_enabled:
         <i>{{ context }} realtime information is not supported.</i>
         <i>See the routes map <a href="{{ context.url('routes/map') }}">here</a></i>
+    % elif config.realtime_ais and not config.realtime_url:
+        <i>Ferry tracking is currently unavailable</i>
+        <i>See the routes map <a href="{{ context.url('routes/map') }}">here</a></i>
     % elif context.system:
         <i>There are no {{ context }} {{ context.format_model_category(0).lower() }} out right now</i>
     % else:
