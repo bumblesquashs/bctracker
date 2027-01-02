@@ -163,12 +163,12 @@
     % include('components/top_button')
 % else:
     <div class="placeholder">
-        % if not context.system:
+        % if not context.agency:
             % if show_nis:
                 <h3>There are no {{ context.format_model_category(0).lower() }} out right now</h3>
                 <p>
-                    None of our current agencies operate late night service, so this should be the case overnight.
-                    If you look out your window and the sun is shining, there may be an issue getting up-to-date info.
+                    At least some transit service is typically running at any given time, unless the world has ended.
+                    If you look out your window and the sun still is shining, there may be an issue getting up-to-date info.
                 </p>
                 <p>Please check again later!</p>
             % else:
