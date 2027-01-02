@@ -186,8 +186,14 @@ class Server(Bottle):
     def page(self, context: Context, file, title, path=None, path_args=None, enable_refresh=True, include_maps=False, full_map=False, **kwargs):
         '''Returns an HTML page with the given file name and details'''
         is_admin = self.validate_admin()
-
+        
         province = settings.current.province
+        
+        if context.agency_id == 'bc-transit' or context.agency_id == 'calgary-transit' or (context.agency is None and province == Province.BC):
+            all_positions = repositories.position.find_all(context.without_system())
+            show_error_banner = len(all_positions) == 0
+        else:
+            show_error_banner = False
         
         time_format = self.query_cookie('time_format')
         vehicle_marker_style = self.query_cookie('vehicle_marker_style')
@@ -247,6 +253,7 @@ class Server(Bottle):
             now=now,
             timestamp=timestamp,
             svg_cache={},
+            show_error_banner=show_error_banner,
             **kwargs
         )
     

@@ -15,7 +15,7 @@
         % end
         
         <title>
-            % if context.system:
+            % if context.agency or context.system:
                 {{ context }} | {{ title }}
             % else:
                 {{ province.site_name }} | {{ title }}
@@ -609,6 +609,12 @@
             </div>
             <div id="main">
                 <div id="banners">
+                    % if show_error_banner:
+                        <div class="banner">
+                            <h1>Realtime Data Feed Issues</h1>
+                            <div class="content">Bus tracking is currently unavailable due to issues with the data provider.</div>
+                        </div>
+                    % end
                     <!-- No banners at the moment -->
                 </div>
                 % if full_map:
