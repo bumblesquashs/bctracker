@@ -82,6 +82,11 @@
         "overrides": {
             "7104": { "new_id": 9750, "new_agency_id": "bc-transit" },
             "7108": { "new_id": 9751, "new_agency_id": "bc-transit" },
+            "7112": {
+                "decorations": [
+                    { "text": "📣", "description": "Community Outreach Bus" }
+                ]
+            },
             "7129": { "new_id": 9756, "new_agency_id": "bc-transit" },
             "7133": { "new_id": 9757, "new_agency_id": "bc-transit" },
             "7138": { "new_id": 9758, "new_agency_id": "bc-transit" }
@@ -287,7 +292,14 @@
         "vehicles": [
             { "low": 9401, "high": 9499 },
             { "low": 9501, "high": 9542 }
-        ]
+        ],
+        "overrides": {
+            "9540": {
+                "decorations": [
+                    { "text": "🦌", "description": "Reindeer Bus (Vixen)", "months": [ 12 ] }
+                ]
+            }
+        }
     },
     {
         "year": 2009,
@@ -299,7 +311,30 @@
         "vehicles": [
             { "low": 9543, "high": 9581 },
             { "low": 9583, "high": 9590 }
-        ]
+        ],
+        "overrides": {
+            "9543": {
+                "decorations": [
+                    { "text": "🦌", "description": "Reindeer Bus (Comet)", "months": [ 12 ] },
+                    { "text": "🚲", "description": "Bike Bus", "months": [ 6, 7, 8 ] }
+                ]
+            },
+            "9544": {
+                "decorations": [
+                    { "text": "🚲", "description": "Bike Bus", "months": [ 6, 7, 8 ] }
+                ]
+            },
+            "9545": {
+                "decorations": [
+                    { "text": "🚲", "description": "Bike Bus", "months": [ 6, 7, 8 ], "enabled": false }
+                ]
+            },
+            "9546": {
+                "decorations": [
+                    { "text": "🚲", "description": "Bike Bus", "months": [ 6, 7, 8 ] }
+                ]
+            }
+        }
     },
     {
         "year": 2007,
@@ -316,7 +351,12 @@
             "9601": { "new_id": 80705 },
             "9602": { "new_id": 80703 },
             "9603": { "new_id": 80704 },
-            "9604": { "new_id": 80706 }
+            "9604": { "new_id": 80706 },
+            "9683": {
+                "decorations": [
+                    { "text": "🦌", "description": "Reindeer Bus (Dancer)", "months": [ 12 ] }
+                ]
+            }
         }
     },
     {
@@ -332,7 +372,12 @@
         ],
         "overrides": {
             "9797": { "old_id": 80801 },
-            "9798": { "old_id": 80802 },
+            "9798": {
+                "old_id": 80802,
+                "decorations": [
+                    { "text": "🦌", "description": "Reindeer Bus (Blitzen)", "months": [ 12 ] }
+                ]
+            },
             "9799": { "old_id": 80803 }
         }
     },
@@ -442,7 +487,14 @@
         "livery": "sweep-r-charcoal",
         "vehicles": [
             { "low": 18101, "high": 18206 }
-        ]
+        ],
+        "overrides": {
+            "18330": {
+                "decorations": [
+                    { "text": "🦌", "description": "Reindeer Bus (Rudolph)", "months": [ 12 ] }
+                ]
+            }
+        }
     },
     {
         "year": 2018,
@@ -498,6 +550,9 @@
     {
         "year": 2019,
         "model": "nova-bus-lfse",
+        "decorations": [
+            { "text": "⚡", "description": "Battery Bus Demo" }
+        ],
         "vehicles": [
             { "low": 19301, "high": 19302 }
         ]
@@ -505,6 +560,9 @@
     {
         "year": 2019,
         "model": "new-flyer-xe40",
+        "decorations": [
+            { "text": "⚡", "description": "Battery Bus Demo" }
+        ],
         "livery": "blue-top",
         "vehicles": [
             { "low": 19303, "high": 19304 }
@@ -595,7 +653,14 @@
         "livery": "blue-top",
         "vehicles": [
             { "low": 23201, "high": 23215 }
-        ]
+        ],
+        "overrides": {
+            "23201": {
+                "decorations": [
+                    { "text": "⚡", "description": "Battery Bus Demo" }
+                ]
+            }
+        }
     },
     {
         "year": 2023,
@@ -705,7 +770,14 @@
         "livery": "blue-sweep-charcoal",
         "vehicles": [
             { "low": 26601, "high": 26624 }
-        ]
+        ],
+        "overrides": {
+            "26604": {
+                "decorations": [
+                    { "text": "🦌", "description": "Reindeer Bus (Prancer)", "months": [ 12 ] }
+                ]
+            }
+        }
     },
     {
         "year": 2027,
@@ -785,7 +857,14 @@
         "id_prefix": 80,
         "vehicles": [
             { "low": 901, "high": 909 }
-        ]
+        ],
+        "overrides": {
+            "80909": {
+                "decorations": [
+                    { "text": "🦌", "description": "Reindeer Bus (Donner)", "months": [ 12 ] }
+                ]
+            }
+        }
     },
     {
         "year": 2012,
@@ -844,6 +923,14 @@
     {
         "year": 2019,
         "model": "damen-seabus",
+        "decorations": [
+            {
+                "text": "🐟",
+                "description": "st’aqʷəy’ | Chinook | kwu7s",
+                "artist": "Kelly Cannel, Siobhan Joseph, and Angela George",
+                "website": "https://buzzer.translink.ca/2021/07/translinks-burrard-chinook-seabus-sails-into-service/"
+            }
+        ],
         "livery": "sweep-r-charcoal",
         "vehicles": [
             { "id": "burrard-chinook", "name": "Burrard Chinook" }

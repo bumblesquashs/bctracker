@@ -8,8 +8,8 @@
     % else:
         <div>{{ vehicle }}</div>
     % end
-    % decoration = vehicle.find_decoration()
-    % if decoration and decoration.enabled:
+    % decoration = vehicle.active_decoration(today)
+    % if decoration:
         % if decoration.website:
             <a class="decoration tooltip-anchor" href="{{ decoration.website }}", target="_blank">
                 {{ decoration }}

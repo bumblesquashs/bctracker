@@ -3,6 +3,7 @@ from dataclasses import dataclass, field
 
 from models.agency import Agency
 from models.amenity import Amenity
+from models.decoration import Decoration
 from models.model import Model
 from models.vehicle import Vehicle
 
@@ -160,8 +161,10 @@ class Order:
                 try:
                     vehicle = vehicle_data | overrides[id]
                 except KeyError:
-                    vehicle = vehicle_data
+                    vehicle = vehicle_data.copy()
                 
+                if 'decorations' in vehicle:
+                    vehicle['decorations'] = [Decoration(**d) for d in vehicle['decorations']]
                 if 'old_id' in vehicle:
                     vehicle['old_id'] = str(vehicle['old_id'])
                 if 'new_id' in vehicle:

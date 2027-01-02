@@ -1,23 +1,23 @@
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+
+from models.date import Date
 
 @dataclass(slots=True)
 class Decoration:
     '''Text placed after a vehicle name'''
     
-    agency_id: str
-    vehicle_id: int
     text: str
     description: str | None = None
     artist: str | None = None
     website: str | None = None
     enabled: bool = True
+    months: list[int] = field(default_factory=list)
     
     def __str__(self):
         return self.text
     
-    def __hash__(self):
-        return hash((self.agency_id, self.vehicle_id))
-    
-    def __eq__(self, other):
-        return self.agency_id == other.agency_id and self.vehicle_id == other.vehicle_id
+    def is_active(self, date: Date) -> bool:
+        if self.months:
+            return self.enabled and date.month in self.months
+        return self.enabled
